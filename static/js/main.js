@@ -175,10 +175,6 @@
     const progress = $('.qf-progress span', form);
     let i = 0;
 
-    // Send people back to this site's thank-you page after the email service accepts the form
-    const next = $('input[name="_next"]', form);
-    if (next) next.value = location.origin + '/thanks/';
-
     const show = (n, focus) => {
       i = n;
       steps.forEach((s, k) => s.classList.toggle('is-active', k === i));
@@ -239,30 +235,106 @@
       });
     });
 
-    form.addEventListener('submit', (e) => {
-      if (!validate(steps[i])) { e.preventDefault(); return; }
-      const total = $$('input[type=file]', form).reduce((s, el) => s + (el.files[0] ? el.files[0].size : 0), 0);
-      if (total > 7.5e6) {
-        e.preventDefault();
-        alert('Those photos are a bit large to send together. Please remove one, or text them to us instead.');
+    // Send to the Declutter OS app. One id per request, so a retry can't create a duplicate.
+    const btn = $('[type=submit]', form);
+    const btnText = btn.querySelector('span');
+    const btnLabel = btnText.textContent;
+    const failBox = $('.qf-fail', form);
+    let submissionId = newId();
+    let sending = false;
+
+    const setSending = (on) => {
+      sending = on;
+      btn.disabled = on;
+      btnText.textContent = on ? 'Sending…' : btnLabel;
+    };
+
+    const showFail = (message) => {
+      const d = new FormData(form);
+      const lines = ['Quote request', d.get('name'), d.get('service'), d.get('address'), d.get('timing'), d.get('details')].filter(Boolean);
+      const sms = $('[data-fail-sms]', failBox);
+      sms.href = sms.href.split(/[?&]/)[0] + '?&body=' + encodeURIComponent(lines.join('\n'));
+      $('[data-fail-text]', failBox).textContent = message;
+      failBox.hidden = false;
+      failBox.focus();
+    };
+
+    const send = async (files) => {
+      const data = new FormData(form);
+      ['photo1', 'photo2', 'photo3'].forEach((n) => data.delete(n));
+      files.forEach((f, k) => data.append('photo' + (k + 1), f, f.name));
+      const picked = $$('input[type=file]', form).filter((el) => el.files[0]).length;
+      data.append('photos_skipped', String(picked - files.length));
+      data.append('submission_id', submissionId);
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 45000);
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' }, signal: ctl.signal });
+        const body = await r.json().catch(() => ({}));
+        return { ok: r.ok && body.ok === true, status: r.status, error: body.error };
+      } catch (_) {
+        return { ok: false, status: 0 };
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      // Enter on an earlier step moves forward instead of sending a half-filled form
+      if (!validate(steps[i])) return;
+      if (i < steps.length - 1) { show(i + 1, true); return; }
+      failBox.hidden = true;
+      setSending(true);
+      const photos = $$('input[type=file]', form).map((el) => el.files[0]).filter(Boolean);
+      let res = await send(await fitPhotos(photos));
+      // Connection trouble, server trouble or photos too big: try once more, without the photos
+      if (!res.ok && (!res.status || res.status === 413 || res.status >= 500)) res = await send([]);
+      if (res.ok) {
+        submissionId = newId();
+        location.href = '/thanks/';
         return;
       }
-      const btn = $('[type=submit]', form);
-      btn.disabled = true;
-      btn.querySelector('span').textContent = 'Sending…';
+      setSending(false);
+      showFail(res.status === 400 && res.error ? res.error : 'Your answers are still here. Try again, or reach us directly:');
     });
+    // Coming back with the Back button: make the form usable again
+    addEventListener('pageshow', (e) => { if (e.persisted) setSending(false); });
 
     show(0, false);
   }
 
-  async function shrink(file) {
+  function newId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, () => Math.floor(Math.random() * 16).toString(16));
+  }
+
+  // The server accepts about 4 MB per request: shrink photos further if needed, then keep what fits
+  async function fitPhotos(files) {
+    const LIMIT = 3.9e6;
+    const total = (list) => list.reduce((sum, f) => sum + f.size, 0);
+    if (total(files) > LIMIT) {
+      files = await Promise.all(files.map(async (f) => {
+        try {
+          const small = await shrink(f, 1400, 0.72);
+          return small && small.size < f.size ? small : f;
+        } catch (_) { return f; }
+      }));
+    }
+    const kept = [];
+    files.forEach((f) => { if (total(kept) + f.size <= LIMIT) kept.push(f); });
+    return kept;
+  }
+
+  async function shrink(file, maxSide = 1800, quality = 0.82) {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const scale = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
     const c = doc.createElement('canvas');
     c.width = Math.round(bmp.width * scale);
     c.height = Math.round(bmp.height * scale);
     c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.82));
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', quality));
     return blob ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : null;
   }
 

@@ -47,6 +47,8 @@ SITE = {
     'facebook': 'https://facebook.com/thedeclutterteam',
     'tiktok': 'https://tiktok.com/@thedeclutterteam',
     'tagline': 'Cleaner spaces, brighter days.',
+    # Quote requests become leads in the Declutter OS app (src/app/api/leads/website there)
+    'form_endpoint': 'https://declutter-os.vercel.app/api/leads/website',
 }
 
 SERVICES = [
@@ -1103,11 +1105,7 @@ def contact():
 <section class="section" style="padding-top:0">
   <div class="container quote-layout">
     <div class="quote-card" data-reveal>
-      <form id="quote-form" name="quote" method="POST" action="https://formsubmit.co/{SITE['email']}" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value="New quote request from the website">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="{SITE['url']}/thanks/">
+      <form id="quote-form" name="quote" method="POST" action="{SITE['form_endpoint']}" enctype="multipart/form-data">
         <p class="hp" aria-hidden="true"><label>Leave blank <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
         <div class="qf-top js-only" style="display:grid">
           <div class="qf-meta"><span class="qf-count" aria-live="polite">Step 1 of 3</span><span class="qf-title muted">What needs to go?</span></div>
@@ -1158,8 +1156,8 @@ def contact():
           <div class="row-2">
             <div class="field">
               <label for="phone">Phone</label>
-              <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-              <p class="field-error">Please add a phone number.</p>
+              <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="([^0-9]*[0-9]){{10,}}[^0-9]*" title="10-digit phone number" required>
+              <p class="field-error">Please add a 10-digit phone number.</p>
             </div>
             <div class="field">
               <label for="email">Email <span class="opt-label">(optional)</span></label>
@@ -1176,6 +1174,13 @@ def contact():
             </div>
           </div>
           <div class="qf-nav"><button class="btn btn-ghost js-only" type="button" data-prev>{icon('arrow-left')}Back</button><button class="btn btn-primary" type="submit"><span>Send my quote request</span>{icon('arrow', 'ic-arrow')}</button></div>
+          <div class="qf-fail" role="alert" tabindex="-1" hidden>
+            <p><strong>Your request didn't go through.</strong> <span data-fail-text></span></p>
+            <div class="qf-fail-actions">
+              <a class="btn btn-primary btn-sm" data-fail-sms href="sms:{SITE['tel']}">{icon('message')}Text it to us</a>
+              <a class="btn btn-ghost btn-sm" href="tel:{SITE['tel']}">{icon('phone')}Call {SITE['phone']}</a>
+            </div>
+          </div>
           <p class="qf-fine">Free and no obligation. We'll only use your info to reply about this job.</p>
         </fieldset>
       </form>

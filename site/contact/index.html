@@ -26,11 +26,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Instrument+Sans:wght@400..700&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=3eaeb18c">
+<link rel="stylesheet" href="/assets/css/styles.css?v=62a7cbef">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.gsap)document.documentElement.classList.add('no-anim')},3000)</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="/assets/js/main.js?v=4531a1ce" defer></script>
+<script src="/assets/js/main.js?v=9b2c1065" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"https://www.thedeclutterteam.com/#business","name":"Declutter Junk Removal","alternateName":"The Declutter Team","url":"https://www.thedeclutterteam.com/","telephone":"+13167498109","email":"infodeclutterteam@gmail.com","logo":"https://www.thedeclutterteam.com/assets/brand/logo.png","image":"https://www.thedeclutterteam.com/assets/brand/og.jpg","description":"Junk removal, garage cleanouts, hot tub removal and property cleanouts in Wichita, KS.","address":{"@type":"PostalAddress","addressLocality":"Wichita","addressRegion":"KS","addressCountry":"US"},"areaServed":[{"@type":"City","name":"Wichita, KS"},{"@type":"City","name":"Derby, KS"},{"@type":"City","name":"Andover, KS"},{"@type":"City","name":"Maize, KS"},{"@type":"City","name":"Park City, KS"},{"@type":"City","name":"Bel Aire, KS"},{"@type":"City","name":"Haysville, KS"},{"@type":"City","name":"Goddard, KS"}],"sameAs":["https://instagram.com/thedeclutterteam","https://facebook.com/thedeclutterteam","https://tiktok.com/@thedeclutterteam"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Junk removal services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Garage Cleanouts","url":"https://www.thedeclutterteam.com/services/garage-cleanouts/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Junk & Furniture Removal","url":"https://www.thedeclutterteam.com/services/junk-removal/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Hot Tub Removal","url":"https://www.thedeclutterteam.com/services/hot-tub-removal/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Move-Out & Property Cleanouts","url":"https://www.thedeclutterteam.com/services/property-cleanouts/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Basement & Attic Cleanouts","url":"https://www.thedeclutterteam.com/services/basement-attic-cleanouts/"}}]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.thedeclutterteam.com/"},{"@type":"ListItem","position":2,"name":"Free Quote","item":"https://www.thedeclutterteam.com/contact/"}]}</script>
 </head>
 <body>
@@ -65,11 +65,7 @@
 <section class="section" style="padding-top:0">
   <div class="container quote-layout">
     <div class="quote-card" data-reveal>
-      <form id="quote-form" name="quote" method="POST" action="https://formsubmit.co/infodeclutterteam@gmail.com" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value="New quote request from the website">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://www.thedeclutterteam.com/thanks/">
+      <form id="quote-form" name="quote" method="POST" action="https://declutter-os.vercel.app/api/leads/website" enctype="multipart/form-data">
         <p class="hp" aria-hidden="true"><label>Leave blank <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
         <div class="qf-top js-only" style="display:grid">
           <div class="qf-meta"><span class="qf-count" aria-live="polite">Step 1 of 3</span><span class="qf-title muted">What needs to go?</span></div>
@@ -117,8 +113,8 @@
           <div class="row-2">
             <div class="field">
               <label for="phone">Phone</label>
-              <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
-              <p class="field-error">Please add a phone number.</p>
+              <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="([^0-9]*[0-9]){10,}[^0-9]*" title="10-digit phone number" required>
+              <p class="field-error">Please add a 10-digit phone number.</p>
             </div>
             <div class="field">
               <label for="email">Email <span class="opt-label">(optional)</span></label>
@@ -135,6 +131,13 @@
             </div>
           </div>
           <div class="qf-nav"><button class="btn btn-ghost js-only" type="button" data-prev><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Back</button><button class="btn btn-primary" type="submit"><span>Send my quote request</span><svg class="ic ic-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
+          <div class="qf-fail" role="alert" tabindex="-1" hidden>
+            <p><strong>Your request didn't go through.</strong> <span data-fail-text></span></p>
+            <div class="qf-fail-actions">
+              <a class="btn btn-primary btn-sm" data-fail-sms href="sms:+13167498109"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text it to us</a>
+              <a class="btn btn-ghost btn-sm" href="tel:+13167498109"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Call (316) 749-8109</a>
+            </div>
+          </div>
           <p class="qf-fine">Free and no obligation. We'll only use your info to reply about this job.</p>
         </fieldset>
       </form>

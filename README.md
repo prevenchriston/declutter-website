@@ -9,5 +9,7 @@ Static site for thedeclutterteam.com. Hosted on Vercel; every push to `main` red
 4. Commit and push — Vercel publishes the new `site/` folder automatically.
 
 ## Quote form
-Submissions are emailed to infodeclutterteam@gmail.com via FormSubmit (formsubmit.co).
-The very first submission triggers a one-time activation email — click the link in it.
+Requests go to the Declutter OS app (`form_endpoint` in `build.py`), where each one becomes
+a new lead with its photos and sends a phone alert to owners/managers. If sending fails, the
+customer keeps their answers and sees call/text buttons. Only the web addresses listed in
+`WEBSITE_ORIGINS` (declutter-os, `src/lib/website-lead.ts`) are accepted.
