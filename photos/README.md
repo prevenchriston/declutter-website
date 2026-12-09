@@ -15,6 +15,7 @@ then run `python3 build.py`. Images are resized and converted to WebP automatica
 | crew-team                | About page main photo                              |
 | crew-group                | About page, above "Why trust the Declutter Team?"  |
 | crew-vests                | Home "Local crew", photo strip                     |
+| crew-trailer-driveway     | Dumpster Rentals page main photo, home photo strip |
 | trailer-loaded            | Dumpster Rentals card + page, About page           |
 | trailer-dumping           | Dumpster Rentals page, home "Donation & disposal", photo strip |
 | crew-hauling-wood         | Home photo strip                                   |

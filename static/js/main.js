@@ -396,18 +396,20 @@
       .fromTo('.chip-float', { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, stagger: 0.15 }, 0.9);
   }
 
-  // Generic reveals, batched so siblings stagger
-  gsap.set('[data-reveal]', { y: 34 });
-  ST.batch('[data-reveal]', {
-    start: 'top 90%', once: true,
-    onEnter: (els) => {
-      // After a jump down the page, show what was skipped at once so it can't hold up what's on screen
-      const passed = els.filter((el) => el.getBoundingClientRect().bottom < 0);
-      const onScreen = els.filter((el) => !passed.includes(el));
-      if (passed.length) gsap.set(passed, { opacity: 1, y: 0 });
-      if (onScreen.length) gsap.to(onScreen, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true });
-    },
-  });
+  // Generic reveals: anything on screen always shows, however fast someone scrolls or jumps
+  const revealEls = $$('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    gsap.set(revealEls, { y: 34 });
+    const io = new IntersectionObserver((entries) => {
+      const els = entries.filter((en) => en.isIntersecting).map((en) => en.target);
+      if (!els.length) return;
+      els.forEach((el) => io.unobserve(el));
+      gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09 });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    gsap.set(revealEls, { opacity: 1 });
+  }
 
   // Slider hint: a single gentle sweep the first time each comes into view
   $$('.ba').forEach((ba) => {
@@ -471,17 +473,6 @@
       clipPath: 'inset(0 0% 0 0)', ease: 'none',
       scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 50%', scrub: 0.5 },
     });
-  });
-
-  // Film strip drifts slightly with scroll
-  mm.add('(min-width: 760px)', () => {
-    const strip = $('.strip');
-    if (strip) {
-      gsap.fromTo(strip, { x: 60 }, {
-        x: -60, ease: 'none',
-        scrollTrigger: { trigger: strip, start: 'top bottom', end: 'bottom top', scrub: true },
-      });
-    }
   });
 
   // Magnetic primary buttons (mouse only)

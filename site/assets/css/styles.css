@@ -348,17 +348,16 @@ body { padding-bottom: 0; }
 .svc-card > a.cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .svc-card > a.cover:focus-visible { outline-offset: -3px; }
 
-/* ---------- Marquee ---------- */
-.marquee-wrap { padding-block: clamp(40px, 6vw, 72px); border-block: 1px solid var(--line); overflow: hidden; display: grid; gap: 14px; }
-.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
-.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
-.marquee--rev .marquee-track { animation-direction: reverse; animation-duration: 56s; }
-.marquee-group { display: flex; align-items: center; flex: none; }
-.marquee-item { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); padding-right: clamp(18px, 2.4vw, 34px); font: 800 clamp(1.9rem, 4.6vw, 3.6rem)/1.1 var(--font-d); font-stretch: 118%; letter-spacing: -.02em; white-space: nowrap; }
-.marquee-item .ic { width: .6em; height: .6em; color: var(--green); }
-.marquee--rev .marquee-item { color: transparent; -webkit-text-stroke: 1.2px rgba(236, 242, 236, .38); }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+/* ---------- What we take ---------- */
+.take { border-block: 1px solid var(--line); padding-block: clamp(44px, 6vw, 72px); }
+.take-grid { display: grid; gap: 28px; }
+.take-grid p { margin-top: 10px; }
+.take-grid p a { color: var(--green); font-weight: 600; }
+.take-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 20px; font-weight: 500; }
+.take-list li { display: flex; align-items: center; gap: 10px; }
+.take-list .ic { color: var(--green); width: 18px; height: 18px; stroke-width: 2.4; }
+@media (min-width: 700px) { .take-list { grid-template-columns: repeat(3, 1fr); gap: 18px 28px; } }
+@media (min-width: 980px) { .take-grid { grid-template-columns: .8fr 1.6fr; align-items: center; gap: 64px; } }
 
 /* ---------- Process ---------- */
 .process-grid { display: grid; gap: clamp(40px, 6vw, 88px); }
@@ -676,7 +675,6 @@ select.input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://ww
   .js [data-reveal], .js [data-hero], .js .chip-float { opacity: 1 !important; }
   .js [data-split] { visibility: visible !important; }
   .js .hero h1 .line > span { transform: none !important; }
-  .marquee-track { animation: none !important; }
   .leaf-deco { animation: none; }
   @view-transition { navigation: none; }
 }

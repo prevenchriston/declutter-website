@@ -87,6 +87,7 @@ SERVICES = [
     {
         'slug': 'dumpster-rentals', 'key': 'dumpster', 'name': 'Dumpster Rentals', 'icon': 'truck',
         'photo': 'trailer-loaded', 'photo_alt': 'The green Declutter dump trailer loaded with old furniture',
+        'hero': 'crew-trailer-driveway', 'hero_alt': 'A smiling Declutter crew member standing beside the green Declutter dump trailer in a driveway',
         'photo2': 'trailer-dumping', 'photo2_alt': 'The Declutter dump trailer tipped up, emptying a load',
         'tagline': 'We drop it off. You fill it up. We haul it away.',
         'meta': 'Dumpster and dump trailer rentals in Wichita, KS. We deliver it, you load it, and we haul it away and dump it. Free quote: (316) 749-8109.',
@@ -223,8 +224,7 @@ FAQS = [
 # {'quote': '...', 'name': 'First L.', 'where': 'Riverside, Wichita'},
 REVIEWS = []
 
-ITEMS_A = ['Furniture', 'Mattresses', 'Appliances', 'Hot tubs', 'Electronics', 'Yard waste']
-ITEMS_B = ['Garage clutter', 'Couches', 'Treadmills', 'Boxes', 'Rental leftovers', 'Household junk']
+ITEMS = ['Furniture', 'Mattresses', 'Appliances', 'Electronics', 'Hot tubs', 'Exercise equipment', 'Yard waste', 'Garage clutter', 'Household junk']
 
 NAV = [
     ('services', 'Services', '/services/'),
@@ -555,19 +555,17 @@ def svc_cards(level='h3'):
     return f'<div class="svc-grid">{"".join(cards)}</div>'
 
 
-def marquee():
-    def group(items, hidden):
-        inner = ''.join(f'<span class="marquee-item">{t}{icon("sparkles")}</span>' for t in items)
-        attr = ' aria-hidden="true"' if hidden else ''
-        return f'<div class="marquee-group"{attr}>{inner}</div>'
-    a = group(ITEMS_A, False) + group(ITEMS_A, True)
-    b = group(ITEMS_B, False) + group(ITEMS_B, True)
-    listed = ', '.join(ITEMS_A + ITEMS_B).lower()
-    return f'''<div class="marquee-wrap" aria-label="What we haul">
-  <p class="sr-only">We take almost anything non-hazardous, including {listed}.</p>
-  <div class="marquee" aria-hidden="true"><div class="marquee-track">{a}</div></div>
-  <div class="marquee marquee--rev" aria-hidden="true"><div class="marquee-track">{b}</div></div>
-</div>'''
+def what_we_take():
+    items = ''.join(f'<li>{icon("check")}{t}</li>' for t in ITEMS)
+    return f'''<section class="take" aria-labelledby="take-title">
+  <div class="container take-grid" data-reveal>
+    <div>
+      <h2 class="h3" id="take-title">What we take</h2>
+      <p class="muted">Almost anything non-hazardous. Not sure? <a href="/contact/">Just ask</a>.</p>
+    </div>
+    <ul class="take-list">{items}</ul>
+  </div>
+</section>'''
 
 
 def area_map(current=None):
@@ -773,6 +771,7 @@ def home():
 
     pairs = ba_pairs()
     strip_photos = [
+        ('crew-trailer-driveway', 'A smiling Declutter crew member standing beside the green Declutter dump trailer in a driveway'),
         ('trailer-dumping', 'The Declutter dump trailer tipped up, emptying a load'),
         ('crew-hauling-wood', 'A Declutter crew member wheeling away an old wooden structure'),
         ('demolition-load', 'The Declutter dump trailer full of torn-out deck boards'),
@@ -919,7 +918,7 @@ def home():
   </div>
 </section>'''
 
-    main = hero + trust + services + marquee() + results + process + crew + disposal + reviews + areas + faq + cta_band()
+    main = hero + trust + services + what_we_take() + results + process + crew + disposal + reviews + areas + faq + cta_band()
     page('', 'Junk Removal & Garage Cleanouts in Wichita, KS | Declutter',
          'Wichita junk removal crew for garages, furniture, hot tubs, demolition, dumpster rentals and whole-property cleanouts. Upfront pricing, same-week service, licensed & insured. Free quote: (316) 749-8109.',
          main, schema=[business_schema(), faq_schema(FAQS)],
@@ -937,7 +936,7 @@ def services_index():
   </div>
 </section>
 <section class="section" style="padding-top:0"><div class="container">{svc_cards('h2')}</div></section>
-{marquee()}
+{what_we_take()}
 {cta_band()}'''
     page('services/', 'Junk Removal Services in Wichita, KS | Declutter',
          'Garage cleanouts, junk and furniture removal, hot tub removal, demolition, dumpster rentals, and move-out and property cleanouts in Wichita, KS.',
@@ -973,7 +972,7 @@ def service_page(s):
         <a class="btn btn-ghost" href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
       </div>
     </div>
-    <div class="page-hero-media" data-reveal data-parallax>{img(s['photo'], s['photo_alt'], '(min-width: 980px) 42vw, 100vw', eager=True)}</div>
+    <div class="page-hero-media" data-reveal data-parallax>{img(s.get('hero', s['photo']), s.get('hero_alt', s['photo_alt']), '(min-width: 980px) 42vw, 100vw', eager=True)}</div>
   </div>
 </section>
 <section class="section surface">
