@@ -55,7 +55,7 @@ SERVICES = [
     {
         'slug': 'garage-cleanouts', 'key': 'garage', 'name': 'Garage Cleanouts', 'icon': 'warehouse',
         'photo': 'service-garage', 'photo_alt': 'A single-car garage in Wichita after a Declutter cleanout, floor cleared and swept',
-        'ba': 'two-car-garage',
+        'ba': 'garage-packed',
         'tagline': 'Turn that packed garage back into usable space.',
         'meta': 'Garage cleanouts in Wichita, KS. We haul the junk, organize what stays and sweep up — usually in one visit. Upfront pricing. Free quote: (316) 749-8109.',
         'intro': "Boxes that haven't been opened since the last move, a treadmill nobody uses, broken tools and old furniture — it adds up until the car lives in the driveway. We clear out everything you don't want, help organize what stays, and sweep the floor before we leave.",
@@ -85,6 +85,70 @@ SERVICES = [
         'good_for': ['New furniture on the way', 'Downsizing', 'Spring cleaning', 'Helping a parent move', 'Clearing a spare room'],
     },
     {
+        'slug': 'dumpster-rentals', 'key': 'dumpster', 'name': 'Dumpster Rentals', 'icon': 'truck',
+        'photo': 'trailer-loaded', 'photo_alt': 'The green Declutter dump trailer loaded with old furniture',
+        'photo2': 'trailer-dumping', 'photo2_alt': 'The Declutter dump trailer tipped up, emptying a load',
+        'tagline': 'We drop it off. You fill it up. We haul it away.',
+        'meta': 'Dumpster and dump trailer rentals in Wichita, KS. We deliver it, you load it, and we haul it away and dump it. Free quote: (316) 749-8109.',
+        'intro': "Rather load it yourself? We'll bring our dump trailer to your place. Fill it on your own schedule, then call us and we'll haul it away and dump it for you.",
+        'included': [
+            'Drop-off at your place',
+            'Load it yourself, at your own pace',
+            'Pick-up when you are done',
+            'Hauling and dumping handled by us',
+            'A clear price before we deliver',
+        ],
+        'good_for': ['Remodels', 'Big cleanouts', 'Moving', 'Yard projects', 'DIY weekends'],
+        'steps_title': 'Four steps. You set the pace.',
+        'steps': [
+            ('Tell us about the project', 'What you are tossing, and where.'),
+            ('Get your price', 'Clear and upfront, before we deliver.'),
+            ('Fill it up', 'We drop it off and you load it.'),
+            ('We haul it away', 'Call us and it is gone.'),
+        ],
+        'faqs': [
+            ('How much does a dumpster rental cost?',
+             'It depends on what you are tossing, how much there is, and how long you need it. Tell us about the project and we will give you a clear price before we deliver.'),
+            ('What can I put in it?',
+             'Most non-hazardous junk: furniture, household clutter, yard waste and more. Ask us first about anything heavy or unusual, like concrete, dirt, tires, paint or chemicals.'),
+            ('Can you load it for me?',
+             'Yes. If you would rather not lift a thing, our crew can do the whole job. Just ask for <a href="/services/junk-removal/">junk removal</a> instead.'),
+        ],
+    },
+    {
+        'slug': 'demolition', 'key': 'demolition', 'name': 'Demolition', 'icon': 'hammer',
+        'photo': 'demolition-loader', 'photo_alt': 'A Declutter crew member using a tracked loader to carry torn-out deck wood',
+        'video': 'pavilion-job', 'video_poster': 'pavilion-poster',
+        'tagline': 'Decks, sheds and pavilions torn down, hauled off and cleaned up.',
+        'meta': 'Deck, shed and pavilion demolition in Wichita, KS. We tear it down, haul it away and clean up after. Free quote: (316) 749-8109.',
+        'intro': "Got a rotting deck, an old shed or a pavilion you're done with? One crew tears it down, loads it up and hauls it away, so you don't have to hire one company to knock it down and another to take it.",
+        'included': [
+            'Tear-down of decks, sheds, pavilions and similar outdoor structures',
+            'Equipment for the heavy lifting',
+            'Loading and hauling away the debris',
+            'Clean-up of the area when we finish',
+            'A clear price before we start',
+        ],
+        'good_for': ['Rotting decks', 'Old sheds', 'Pavilions & pergolas', 'Playsets', 'Making room to build'],
+        'steps': [
+            ('Send photos', 'Show us the structure from a few sides.'),
+            ('Get your price', 'Clear and upfront, before work begins.'),
+            ('We tear it down', 'Taken apart, loaded and hauled off.'),
+            ('Start fresh', 'We clean up before we leave.'),
+        ],
+        'steps_title': 'Four steps. One crew.',
+        'faqs': [
+            ('How much does demolition cost?',
+             'It depends on the size of the structure, what it is made of and how easy it is to reach. Send us a few photos and we will give you a clear price before any work begins.'),
+            ('What can you tear down?',
+             'Decks, sheds, pavilions, pergolas, playsets and similar outdoor structures. Have something else in mind? Send a photo and we will tell you if it is a job for us.'),
+            ('Do you haul everything away?',
+             'Yes. Loading, hauling and disposal are part of the job.'),
+            ('Is there anything I should do first?',
+             'Tell us about any power, gas or water lines running to the structure, and check whether your city or HOA needs a permit. We are happy to talk it through.'),
+        ],
+    },
+    {
         'slug': 'hot-tub-removal', 'key': 'hot-tub', 'name': 'Hot Tub Removal', 'icon': 'waves',
         'photo': 'service-hot-tub', 'photo_alt': 'Declutter crew member cutting down an old hot tub under a backyard pergola',
         'ba': 'hot-tub-removal',
@@ -112,42 +176,26 @@ SERVICES = [
             'Tenant move-out leftovers',
             'Pre-listing cleanouts for real estate agents',
             'Estate and family property cleanouts, handled respectfully',
-            'Garages, basements and attics included',
+            'Garages, yards and every room in between',
             'A final sweep and walkthrough with you',
         ],
         'good_for': ['Landlords', 'Property managers', 'Real estate agents', 'Families handling an estate', 'Commercial spaces'],
-    },
-    {
-        'slug': 'basement-attic-cleanouts', 'key': 'basement', 'name': 'Basement & Attic Cleanouts', 'icon': 'archive',
-        'photo': 'loaded-trailer', 'photo_alt': 'A Declutter trailer loaded with lumber, boxes and bags from a cleanout',
-        'ba': 'two-car-garage',
-        'tagline': 'Clear years of accumulated clutter without doing the heavy lifting yourself.',
-        'meta': 'Basement and attic cleanouts in Wichita, KS. We handle the stairs, tight spaces and heavy lifting, and treat your home with care. Free quote: (316) 749-8109.',
-        'intro': "Basements and attics are where things go to be forgotten — and where carrying them out is hardest. We handle the stairs, the tight corners and the heavy lifting, and we're careful with your walls, floors and railings on the way out.",
-        'included': [
-            'Clearing boxes, old furniture and stored items',
-            'Handling stairs, tight corners and awkward access',
-            'Careful with walls, floors and railings',
-            'Sorting help — keep, donate or haul',
-            'Sweep-up when the space is empty',
-        ],
-        'good_for': ['Finishing a basement', 'Preparing to sell', 'Downsizing', 'After years in the same home'],
     },
 ]
 
 AREAS = [
     {'slug': 'wichita', 'name': 'Wichita', 'pos': (300, 250), 'anchor': 'start', 'dx': 18, 'dy': 34,
-     'intro': "Wichita is home base. From College Hill and Riverside to Delano, Midtown and the newer neighborhoods on the east and west sides, we clear garages, basements, rentals and whole homes across the city — usually with same-week scheduling."},
+     'intro': "Wichita is home base. From College Hill and Riverside to Delano, Midtown and the newer neighborhoods on the east and west sides, we clear garages, rentals, yards and whole homes across the city — usually with same-week scheduling."},
     {'slug': 'derby', 'name': 'Derby', 'pos': (382, 358), 'anchor': 'start', 'dx': 16, 'dy': 7,
      'intro': "Just south of Wichita, Derby is an easy trip for our crew. Whether it's a garage that has filled up over the years or a move-out on a tight timeline, we'll give you a clear upfront price and do all the heavy lifting."},
     {'slug': 'andover', 'name': 'Andover', 'pos': (458, 240), 'anchor': 'start', 'dx': 16, 'dy': 7,
-     'intro': "Out east in Butler County, Andover homeowners call us for garage cleanouts, basement clear-outs, hot tub removal and furniture haul-away. Send a few photos and we'll get you a clear, upfront quote."},
+     'intro': "Out east in Butler County, Andover homeowners call us for garage cleanouts, demolition, hot tub removal and furniture haul-away. Send a few photos and we'll get you a clear, upfront quote."},
     {'slug': 'maize', 'name': 'Maize', 'pos': (214, 160), 'anchor': 'end', 'dx': -16, 'dy': 7,
-     'intro': "On Wichita's northwest side, Maize families call us when the garage, basement or storage room has gotten out of hand. We show up on time, do the lifting, and sweep up after."},
+     'intro': "On Wichita's northwest side, Maize families call us when the garage, shed or storage room has gotten out of hand. We show up on time, do the lifting, and sweep up after."},
     {'slug': 'park-city', 'name': 'Park City', 'pos': (318, 138), 'anchor': 'start', 'dx': 16, 'dy': 7,
      'intro': "Just north of Wichita along I-135, Park City is right in our regular service area — for single items, full garages and rental property cleanouts."},
     {'slug': 'bel-aire', 'name': 'Bel Aire', 'pos': (388, 182), 'anchor': 'start', 'dx': 16, 'dy': 7,
-     'intro': "In Bel Aire, northeast of Wichita, we help homeowners reclaim garages and basements and help landlords turn properties over fast."},
+     'intro': "In Bel Aire, northeast of Wichita, we help homeowners reclaim garages and backyards and help landlords turn properties over fast."},
     {'slug': 'haysville', 'name': 'Haysville', 'pos': (282, 352), 'anchor': 'end', 'dx': -16, 'dy': 7,
      'intro': "South of Wichita, Haysville homeowners use Declutter for everything from one old couch to a full-house cleanout — with upfront pricing and no hidden fees."},
     {'slug': 'goddard', 'name': 'Goddard', 'pos': (132, 250), 'anchor': 'middle', 'dx': 0, 'dy': 36,
@@ -164,7 +212,7 @@ FAQS = [
     ('Do I need to move anything beforehand?',
      'Nope. Point to what you want gone and our crew does all the lifting, loading, and hauling — you don\'t have to touch a thing.'),
     ('Can you clean out an entire property?',
-     'Yes. We handle full cleanouts for homes, garages, basements, attics, and rental properties — ideal for landlords, property managers, and real estate professionals.'),
+     'Yes. We handle full cleanouts for homes, garages, and rental properties — ideal for landlords, property managers, and real estate professionals.'),
     ('What happens to my stuff?',
      'Items in good shape are donated when possible. Everything else is hauled to proper disposal facilities — not dumped somewhere it doesn\'t belong.'),
     ('How do I get a quote?',
@@ -203,6 +251,7 @@ ICONS = {
     'warehouse': '<path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/>',
     'sofa': '<path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H6v-2a2 2 0 0 0-4 0Z"/><path d="M4 18v2"/><path d="M20 18v2"/><path d="M12 4v9"/>',
     'waves': '<path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>',
+    'hammer': '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/>',
     'key': '<path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>',
     'archive': '<rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/>',
     'camera': '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
@@ -366,6 +415,8 @@ def ba_pairs():
 
 
 BA_CAPTIONS = {
+    'garage-packed': ('Packed garage cleanout', 'Room to park again'),
+    'garage-boxes': ('Mattress & box haul-away', 'Floor space back'),
     'two-car-garage': ('Two-car garage cleanout', 'Wichita, KS · one visit'),
     'hot-tub-removal': ('Hot tub removal', 'Cut down, hauled off, patio rinsed'),
 }
@@ -722,10 +773,13 @@ def home():
 
     pairs = ba_pairs()
     strip_photos = [
+        ('trailer-dumping', 'The Declutter dump trailer tipped up, emptying a load'),
+        ('crew-hauling-wood', 'A Declutter crew member wheeling away an old wooden structure'),
+        ('demolition-load', 'The Declutter dump trailer full of torn-out deck boards'),
+        ('crew-mini-loader', 'A Declutter crew member running a tracked mini loader in a backyard'),
         ('service-hot-tub', 'Crew member cutting down a hot tub with a reciprocating saw'),
         ('crew-vests', 'Two Declutter crew members in branded safety vests at the transfer station'),
         ('service-junk', 'Crew carrying a worn-out couch down a ramp'),
-        ('disposal-dumpster', 'A full load being unloaded for proper disposal'),
         ('garage-after-wide', 'A two-car garage nearly empty after a cleanout'),
         ('crew-member', 'A Declutter crew member on a garage cleanout job'),
     ]
@@ -739,7 +793,7 @@ def home():
         <span class="eyebrow" data-reveal>Real results</span>
         <h2 class="h2" id="results-title" data-split>Drag to see the difference.</h2>
       </div>
-      <p class="lead" data-reveal>These are our jobs, not stock photos. Same angle, same day — before we showed up and after we left.</p>
+      <p class="lead" data-reveal>These are our jobs, not stock photos: before we showed up, and after we left.</p>
     </div>
     <div class="ba-grid">{''.join(ba(p) for p in pairs)}</div>
   </div>
@@ -777,10 +831,10 @@ def home():
 
     crew = f'''<section class="section" aria-labelledby="crew-title">
   <div class="container split">
-    <div class="media-stack" data-reveal>
-      <div class="media-main" data-parallax>{img('crew-member', 'A Declutter crew member standing in front of a garage he just cleared', '(min-width: 960px) 45vw, 100vw')}</div>
-      <div class="media-sub">{img('crew-vests', 'Declutter crew in branded safety vests', '(min-width: 960px) 20vw, 44vw')}</div>
-    </div>
+    <figure class="video-figure" data-reveal>
+      <div class="video-block"><video src="/assets/video/pavilion-job.mp4" poster="{img_url('pavilion-poster', 800)}" controls playsinline preload="none" aria-label="Preven from Declutter introduces a deck and pavilion removal, from start to finish"></video></div>
+      <figcaption class="muted">Watch a deck and pavilion come down, start to finish.</figcaption>
+    </figure>
     <div>
       <span class="eyebrow" data-reveal>Local crew</span>
       <h2 class="h2" id="crew-title" data-split style="margin-top:18px">More than junk removal. We're here to help.</h2>
@@ -798,7 +852,7 @@ def home():
     disposal = f'''<section class="section surface" aria-labelledby="disposal-title">
   <div class="container split split--rev">
     <div class="media-stack" data-reveal>
-      <div class="media-main" data-parallax>{img('disposal-dumpster', 'A Declutter crew member unloading a full load at a local transfer station', '(min-width: 960px) 45vw, 100vw')}</div>
+      <div class="media-main" data-parallax>{img('trailer-dumping', 'The Declutter dump trailer emptying a load at a local transfer station', '(min-width: 960px) 45vw, 100vw')}</div>
     </div>
     <div>
       <span class="eyebrow" data-reveal>Donation &amp; disposal</span>
@@ -867,7 +921,7 @@ def home():
 
     main = hero + trust + services + marquee() + results + process + crew + disposal + reviews + areas + faq + cta_band()
     page('', 'Junk Removal & Garage Cleanouts in Wichita, KS | Declutter',
-         'Wichita junk removal crew for garages, hot tubs, furniture, basements and whole-property cleanouts. Upfront pricing, same-week service, licensed & insured. Free quote: (316) 749-8109.',
+         'Wichita junk removal crew for garages, furniture, hot tubs, demolition, dumpster rentals and whole-property cleanouts. Upfront pricing, same-week service, licensed & insured. Free quote: (316) 749-8109.',
          main, schema=[business_schema(), faq_schema(FAQS)],
          preload=f'<link rel="preload" as="image" href="{poster}">' if poster else '')
 
@@ -879,14 +933,14 @@ def services_index():
     {crumbs(trail)}
     <span class="eyebrow">Services</span>
     <h1 class="h1" data-split>Whatever needs to go, we'll haul it.</h1>
-    <p class="lead" data-reveal>Garages, hot tubs, furniture, basements and whole properties across Wichita and nearby towns — with clear upfront pricing and a crew that cleans up after itself.</p>
+    <p class="lead" data-reveal>Garages, furniture, hot tubs, demolition, dumpster rentals and whole properties across Wichita and nearby towns — with clear upfront pricing and a crew that cleans up after itself.</p>
   </div>
 </section>
 <section class="section" style="padding-top:0"><div class="container">{svc_cards('h2')}</div></section>
 {marquee()}
 {cta_band()}'''
     page('services/', 'Junk Removal Services in Wichita, KS | Declutter',
-         'Garage cleanouts, junk and furniture removal, hot tub removal, move-out and property cleanouts, and basement & attic cleanouts in Wichita, KS.',
+         'Garage cleanouts, junk and furniture removal, hot tub removal, demolition, dumpster rentals, and move-out and property cleanouts in Wichita, KS.',
          main, active='services', schema=[crumbs_schema(trail)])
 
 
@@ -896,7 +950,17 @@ def service_page(s):
     chips = ''.join(f'<span class="chip">{esc(t)}</span>' for t in s['good_for'])
     others = ''.join(f'<a class="link-tile" href="/services/{o["slug"]}/">{o["name"]}{icon("arrow")}</a>' for o in SERVICES if o is not s)
     area_tiles = ''.join(f'<a class="link-tile" href="/areas/{a["slug"]}/">{s["name"].split(" &")[0]} in {a["name"]}{icon("arrow")}</a>' for a in AREAS[:6])
-    faqs = [FAQS[0], FAQS[3], FAQS[1], FAQS[5]]
+    faqs = s.get('faqs') or [FAQS[0], FAQS[3], FAQS[1], FAQS[5]]
+    steps = s.get('steps') or [
+        ('Send photos', 'Text us or use the quote form.'), ('Get your price', 'Clear and upfront, before work begins.'),
+        ('We haul it', 'All lifting, loading and hauling.'), ('Enjoy the space', 'We sweep up before we leave.')]
+    step_items = ''.join(f'<li data-reveal><strong>{esc(t)}</strong><p>{esc(d)}</p></li>' for t, d in steps)
+    if s.get('video'):
+        proof = (f'<div class="video-figure" data-reveal><div class="video-block"><video src="/assets/video/{s["video"]}.mp4" poster="{img_url(s["video_poster"], 800)}" '
+                 f'controls playsinline preload="none" aria-label="Video of a {esc(s["name"]).lower()} job from start to finish"></video></div></div>')
+    else:
+        proof = ba(s['ba'], ratio='4 / 4.2') if s.get('ba') else (
+            f'<div class="media-main" data-reveal>{img(s["photo2"], s["photo2_alt"], "(min-width: 980px) 45vw, 100vw")}</div>')
     main = f'''<section class="page-hero">
   <div class="container page-hero-grid">
     <div class="page-hero-copy">
@@ -922,18 +986,15 @@ def service_page(s):
     </div>
     <div style="display:grid;gap:20px;align-content:start">
       <div class="card" data-reveal><h3 class="h3">Great for</h3><div class="chips">{chips}</div></div>
-      {ba(s['ba'], ratio='4 / 4.2')}
+      {proof}
     </div>
   </div>
 </section>
 <section class="section section--tight">
   <div class="container">
-    <div class="section-head"><span class="eyebrow" data-reveal>How it works</span><h2 class="h2" data-split>Four steps. Usually one visit.</h2></div>
+    <div class="section-head"><span class="eyebrow" data-reveal>How it works</span><h2 class="h2" data-split>{s.get("steps_title", "Four steps. Usually one visit.")}</h2></div>
     <ol class="mini-steps">
-      <li data-reveal><strong>Send photos</strong><p>Text us or use the quote form.</p></li>
-      <li data-reveal><strong>Get your price</strong><p>Clear and upfront, before work begins.</p></li>
-      <li data-reveal><strong>We haul it</strong><p>All lifting, loading and hauling.</p></li>
-      <li data-reveal><strong>Enjoy the space</strong><p>We sweep up before we leave.</p></li>
+      {step_items}
     </ol>
   </div>
 </section>
@@ -1007,7 +1068,7 @@ def area_page(a):
   <div class="container">
     <div class="section-head"><span class="eyebrow" data-reveal>Services in {a['name']}</span><h2 class="h2" data-split>What we clear out in {a['name']}</h2></div>
     <div class="link-grid" data-reveal>{svc_tiles}</div>
-    <div class="ba-grid" style="margin-top:clamp(48px,6vw,80px)">{''.join(ba(p) for p in ba_pairs())}</div>
+    <div class="ba-grid" style="margin-top:clamp(48px,6vw,80px)">{''.join(ba(p) for p in ('garage-packed', 'hot-tub-removal'))}</div>
   </div>
 </section>
 <section class="section">
@@ -1064,6 +1125,7 @@ def about():
 </section>
 <section class="section">
   <div class="container">
+    <div class="media-wide" data-reveal>{img('crew-group', 'Four members of the Declutter crew beside the truck and trailer', '(min-width: 1240px) 1000px, 100vw')}</div>
     <div class="section-head"><span class="eyebrow" data-reveal>Why Declutter</span><h2 class="h2" data-split>Why trust the Declutter Team?</h2></div>
     <ul class="feature-list" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 48px;margin-top:0">{rs}</ul>
   </div>
@@ -1071,7 +1133,7 @@ def about():
 <section class="section surface">
   <div class="container split split--rev">
     <div class="media-stack" data-reveal>
-      <div class="media-main" data-parallax>{img('disposal-dumpster', 'Unloading a full load at a local transfer station', '(min-width: 960px) 45vw, 100vw')}</div>
+      <div class="media-main" data-parallax>{img('trailer-loaded', 'The Declutter dump trailer loaded up at a local transfer station', '(min-width: 960px) 45vw, 100vw')}</div>
       <div class="media-sub">{img('service-hot-tub', 'Cutting down an old hot tub', '(min-width: 960px) 20vw, 44vw')}</div>
     </div>
     <div>

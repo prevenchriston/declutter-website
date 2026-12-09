@@ -244,6 +244,7 @@ body { padding-bottom: 0; }
 .hero-grid { display: grid; gap: clamp(40px, 6vw, 80px); align-items: center; }
 .hero-copy { display: grid; gap: 26px; justify-items: start; }
 .hero h1 { font-size: clamp(3.1rem, 9.6vw, 7.4rem); line-height: .92; }
+@media (max-width: 480px) { .hero h1 { font-size: 12.6vw; } .hero .eyebrow { font-size: .68rem; letter-spacing: .09em; } }
 .hero h1 .line { display: block; overflow: hidden; padding-bottom: .07em; margin-bottom: -.07em; }
 .hero h1 .line > span { display: inline-block; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -328,8 +329,7 @@ body { padding-bottom: 0; }
 @media (min-width: 700px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1080px) {
   .svc-grid { grid-template-columns: repeat(6, 1fr); }
-  .svc-grid > :nth-child(1), .svc-grid > :nth-child(2) { grid-column: span 3; }
-  .svc-grid > :nth-child(n+3) { grid-column: span 2; }
+  .svc-grid > * { grid-column: span 2; }
 }
 .svc-card {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
@@ -426,6 +426,8 @@ body { padding-bottom: 0; }
 .media-stack { position: relative; }
 .media-main { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface); }
 .media-main img, .media-main picture, .media-main video { width: 100%; height: 100%; object-fit: cover; }
+.media-wide { max-width: 1000px; margin: 0 auto clamp(48px, 7vw, 88px); border-radius: var(--r-lg); overflow: hidden; }
+.media-wide img { width: 100%; height: auto; }
 .media-sub { position: absolute; width: 44%; aspect-ratio: 3 / 4; right: -4%; bottom: -8%; border-radius: var(--r); overflow: hidden; border: 6px solid var(--bg); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8); }
 .paper .media-sub { border-color: var(--paper); }
 .media-sub img, .media-sub picture { width: 100%; height: 100%; object-fit: cover; }
@@ -579,6 +581,8 @@ body { padding-bottom: 0; }
 
 /* Video block (about) */
 .video-block { position: relative; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 9 / 14; max-width: 440px; background: #000; border: 1px solid var(--line); }
+.video-figure { margin: 0 auto; width: 100%; max-width: 440px; }
+.video-figure figcaption { padding-top: 14px; font-size: .95rem; text-align: center; }
 .video-block video { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Quote form ---------- */

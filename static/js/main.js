@@ -400,7 +400,13 @@
   gsap.set('[data-reveal]', { y: 34 });
   ST.batch('[data-reveal]', {
     start: 'top 90%', once: true,
-    onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true }),
+    onEnter: (els) => {
+      // After a jump down the page, show what was skipped at once so it can't hold up what's on screen
+      const passed = els.filter((el) => el.getBoundingClientRect().bottom < 0);
+      const onScreen = els.filter((el) => !passed.includes(el));
+      if (passed.length) gsap.set(passed, { opacity: 1, y: 0 });
+      if (onScreen.length) gsap.to(onScreen, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09, overwrite: true });
+    },
   });
 
   // Slider hint: a single gentle sweep the first time each comes into view
