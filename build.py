@@ -53,26 +53,27 @@ SITE = {
 
 SERVICES = [
     {
-        'slug': 'garage-cleanouts', 'key': 'garage', 'name': 'Garage Cleanouts', 'icon': 'warehouse',
-        'photo': 'service-garage', 'photo_alt': 'A single-car garage in Wichita after a Declutter cleanout, floor cleared and swept',
-        'ba': 'garage-packed',
-        'tagline': 'Turn that packed garage back into usable space.',
-        'meta': 'Garage cleanouts in Wichita, KS. We haul the junk, organize what stays and sweep up — usually in one visit. Upfront pricing. Free quote: (316) 749-8109.',
-        'intro': "Boxes that haven't been opened since the last move, a treadmill nobody uses, broken tools and old furniture — it adds up until the car lives in the driveway. We clear out everything you don't want, help organize what stays, and sweep the floor before we leave.",
+        'slug': 'house-estate-cleanouts', 'key': 'house', 'name': 'House & Estate Cleanouts', 'icon': 'home',
+        'photo': 'house-cleanout', 'photo_alt': 'The green Declutter dump trailer parked in front of a house for a cleanout',
+        'photo2': 'house-bagging', 'photo2_alt': 'A Declutter crew member bagging up clothes during a house cleanout',
+        'tagline': 'Whole homes, estates, garages, rentals and move-outs, cleared with care.',
+        'meta': 'House and estate cleanouts in Wichita, KS. Whole homes, garages, rentals and move-outs cleared with care. Upfront pricing. Free quote: (316) 749-8109.',
+        'intro': "Clearing out a home is a lot, especially when it belonged to someone you love. Whether it's a family estate, a rental a tenant left behind or a house you're getting ready to sell, we work at your pace, treat everything with respect and leave the place swept.",
         'included': [
-            'Hauling away anything non-hazardous you want gone',
-            'Sorting with you — you decide what stays and what goes',
-            'Organizing what stays so you can find it again',
-            'All lifting, loading and hauling done by our crew',
-            'A full sweep-out before we leave',
+            'Whole homes, or just the rooms you choose',
+            'Garages, sheds and yards too',
+            'Sorting with you, so nothing important gets tossed',
+            'Usable items donated when possible',
+            'All the lifting, loading and hauling',
+            'A final sweep and walkthrough with you',
         ],
-        'good_for': ['Parking in your garage again', 'Getting a home ready to sell', 'After a move', 'Clearing a workshop', 'A seasonal reset'],
+        'good_for': ['Families handling an estate', 'Getting ready to sell', 'Moving or downsizing', 'Landlords & property managers', 'Real estate agents'],
     },
     {
-        'slug': 'junk-removal', 'key': 'junk', 'name': 'Junk & Furniture Removal', 'icon': 'sofa',
+        'slug': 'junk-removal', 'key': 'junk', 'name': 'Junk Removal', 'icon': 'sofa',
         'photo': 'service-junk', 'photo_alt': 'Two Declutter crew members carrying an old couch down a wooden ramp',
         'ba': 'two-car-garage',
-        'tagline': "Furniture, mattresses, appliances and unwanted household items — we'll haul it away.",
+        'tagline': "Furniture, mattresses, appliances, hot tubs and more. Point to it and it's gone.",
         'meta': 'Junk and furniture removal in Wichita, KS. Couches, mattresses, appliances, electronics and household clutter hauled away. Upfront pricing: (316) 749-8109.',
         'intro': "One old couch or a whole houseful. Point to what you want gone and our crew does the lifting, loading and hauling — you don't have to touch a thing. Items in good shape get donated when possible; the rest is disposed of properly.",
         'included': [
@@ -80,6 +81,7 @@ SERVICES = [
             'Mattresses and box springs',
             'Appliances and electronics',
             'Yard waste and general household clutter',
+            'Hot tubs, cut down and hauled off',
             'Single items or full truckloads',
         ],
         'good_for': ['New furniture on the way', 'Downsizing', 'Spring cleaning', 'Helping a parent move', 'Clearing a spare room'],
@@ -87,7 +89,6 @@ SERVICES = [
     {
         'slug': 'dumpster-rentals', 'key': 'dumpster', 'name': 'Dumpster Rentals', 'icon': 'truck',
         'photo': 'trailer-loaded', 'photo_alt': 'The green Declutter dump trailer loaded with old furniture',
-        'hero': 'crew-trailer-driveway', 'hero_alt': 'A smiling Declutter crew member standing beside the green Declutter dump trailer in a driveway',
         'photo2': 'trailer-dumping', 'photo2_alt': 'The Declutter dump trailer tipped up, emptying a load',
         'tagline': 'We drop it off. You fill it up. We haul it away.',
         'meta': 'Dumpster and dump trailer rentals in Wichita, KS. We deliver it, you load it, and we haul it away and dump it. Free quote: (316) 749-8109.',
@@ -149,8 +150,25 @@ SERVICES = [
              'Tell us about any power, gas or water lines running to the structure, and check whether your city or HOA needs a permit. We are happy to talk it through.'),
         ],
     },
+    # Pages with a 'parent' stay online for Google but aren't listed as main services
     {
-        'slug': 'hot-tub-removal', 'key': 'hot-tub', 'name': 'Hot Tub Removal', 'icon': 'waves',
+        'slug': 'garage-cleanouts', 'key': 'garage', 'parent': 'house', 'name': 'Garage Cleanouts', 'icon': 'warehouse',
+        'photo': 'service-garage', 'photo_alt': 'A single-car garage in Wichita after a Declutter cleanout, floor cleared and swept',
+        'ba': 'garage-packed',
+        'tagline': 'Turn that packed garage back into usable space.',
+        'meta': 'Garage cleanouts in Wichita, KS. We haul the junk, organize what stays and sweep up — usually in one visit. Upfront pricing. Free quote: (316) 749-8109.',
+        'intro': "Boxes that haven't been opened since the last move, a treadmill nobody uses, broken tools and old furniture — it adds up until the car lives in the driveway. We clear out everything you don't want, help organize what stays, and sweep the floor before we leave.",
+        'included': [
+            'Hauling away anything non-hazardous you want gone',
+            'Sorting with you — you decide what stays and what goes',
+            'Organizing what stays so you can find it again',
+            'All lifting, loading and hauling done by our crew',
+            'A full sweep-out before we leave',
+        ],
+        'good_for': ['Parking in your garage again', 'Getting a home ready to sell', 'After a move', 'Clearing a workshop', 'A seasonal reset'],
+    },
+    {
+        'slug': 'hot-tub-removal', 'key': 'hot-tub', 'parent': 'junk', 'name': 'Hot Tub Removal', 'icon': 'waves',
         'photo': 'service-hot-tub', 'photo_alt': 'Declutter crew member cutting down an old hot tub under a backyard pergola',
         'ba': 'hot-tub-removal',
         'tagline': 'We cut it down, haul it off and leave the patio clean.',
@@ -165,24 +183,8 @@ SERVICES = [
         ],
         'good_for': ["A tub that doesn't work anymore", 'Making room for a new one', 'Patio or backyard redos', 'Getting a home ready to sell'],
     },
-    {
-        'slug': 'property-cleanouts', 'key': 'property', 'name': 'Move-Out & Property Cleanouts', 'icon': 'key',
-        'photo': 'cleanout-in-progress', 'photo_alt': 'Declutter crew clearing out a two-car garage during a property cleanout',
-        'ba': 'two-car-garage',
-        'tagline': 'Fast cleanouts for homeowners, landlords, property managers and real estate professionals.',
-        'meta': 'Move-out, rental and whole-property cleanouts in Wichita, KS for homeowners, landlords, property managers and realtors. Residential and commercial. (316) 749-8109.',
-        'intro': "Whether it's what a tenant left behind, a house getting ready to list, or a family property that needs to be cleared with care, we handle full cleanouts from the front door to the back fence — so the next step can happen on schedule. Residential and commercial.",
-        'included': [
-            'Whole-home and full-property cleanouts',
-            'Tenant move-out leftovers',
-            'Pre-listing cleanouts for real estate agents',
-            'Estate and family property cleanouts, handled respectfully',
-            'Garages, yards and every room in between',
-            'A final sweep and walkthrough with you',
-        ],
-        'good_for': ['Landlords', 'Property managers', 'Real estate agents', 'Families handling an estate', 'Commercial spaces'],
-    },
 ]
+MAIN_SERVICES = [x for x in SERVICES if not x.get('parent')]
 
 AREAS = [
     {'slug': 'wichita', 'name': 'Wichita', 'pos': (300, 250), 'anchor': 'start', 'dx': 18, 'dy': 34,
@@ -472,7 +474,7 @@ def header(active):
 
 
 def footer():
-    svc = ''.join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in SERVICES)
+    svc = ''.join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in MAIN_SERVICES)
     areas = ''.join(f'<li><a href="/areas/{a["slug"]}/">{a["name"]}</a></li>' for a in AREAS)
     return f'''<footer class="site-footer">
   <div class="container">
@@ -540,8 +542,8 @@ def faq_list(items, dark=False):
 
 def svc_cards(level='h3'):
     cards = []
-    for i, s in enumerate(SERVICES):
-        sizes = '(min-width: 1080px) 50vw, (min-width: 700px) 50vw, 100vw' if i < 2 else '(min-width: 1080px) 33vw, (min-width: 700px) 50vw, 100vw'
+    for i, s in enumerate(MAIN_SERVICES):
+        sizes = '(min-width: 700px) 50vw, 100vw'
         cards.append(f'''<article class="svc-card" data-reveal>
   <div class="svc-media">{img(s['photo'], s['photo_alt'], sizes)}</div>
   <div class="svc-body">
@@ -932,22 +934,27 @@ def services_index():
     {crumbs(trail)}
     <span class="eyebrow">Services</span>
     <h1 class="h1" data-split>Whatever needs to go, we'll haul it.</h1>
-    <p class="lead" data-reveal>Garages, furniture, hot tubs, demolition, dumpster rentals and whole properties across Wichita and nearby towns — with clear upfront pricing and a crew that cleans up after itself.</p>
+    <p class="lead" data-reveal>House and estate cleanouts, junk removal, dumpster rentals and demolition across Wichita and nearby towns — with clear upfront pricing and a crew that cleans up after itself.</p>
   </div>
 </section>
 <section class="section" style="padding-top:0"><div class="container">{svc_cards('h2')}</div></section>
 {what_we_take()}
 {cta_band()}'''
     page('services/', 'Junk Removal Services in Wichita, KS | Declutter',
-         'Garage cleanouts, junk and furniture removal, hot tub removal, demolition, dumpster rentals, and move-out and property cleanouts in Wichita, KS.',
+         'House and estate cleanouts, junk removal, dumpster rentals and demolition in Wichita, KS. Garages, hot tubs, furniture and more.',
          main, active='services', schema=[crumbs_schema(trail)])
+
+
+def quote_link(s):
+    """Garage and hot tub pages pick their main service and note the specific job."""
+    return f"{s['parent']}&amp;job={s['name'].replace(' ', '+')}" if s.get('parent') else s['key']
 
 
 def service_page(s):
     trail = [('Home', '/'), ('Services', '/services/'), (s['name'], f'/services/{s["slug"]}/')]
     included = ''.join(f'<li data-reveal><span class="ci">{icon("check")}</span>{esc(t)}</li>' for t in s['included'])
     chips = ''.join(f'<span class="chip">{esc(t)}</span>' for t in s['good_for'])
-    others = ''.join(f'<a class="link-tile" href="/services/{o["slug"]}/">{o["name"]}{icon("arrow")}</a>' for o in SERVICES if o is not s)
+    others = ''.join(f'<a class="link-tile" href="/services/{o["slug"]}/">{o["name"]}{icon("arrow")}</a>' for o in sorted(SERVICES, key=lambda o: o.get('parent') != s['key']) if o is not s and (not o.get('parent') or o['parent'] == s['key']))
     area_tiles = ''.join(f'<a class="link-tile" href="/areas/{a["slug"]}/">{s["name"].split(" &")[0]} in {a["name"]}{icon("arrow")}</a>' for a in AREAS[:6])
     faqs = s.get('faqs') or [FAQS[0], FAQS[3], FAQS[1], FAQS[5]]
     steps = s.get('steps') or [
@@ -968,7 +975,7 @@ def service_page(s):
       <h1 class="h1" data-split>{s['name']}</h1>
       <p class="lead" data-reveal>{esc(s['tagline'])}</p>
       <div class="hero-actions" data-reveal>
-        <a class="btn btn-primary btn-magnetic" href="/contact/?service={s['key']}">Get a free quote{icon('arrow', 'ic-arrow')}</a>
+        <a class="btn btn-primary btn-magnetic" href="/contact/?service={quote_link(s)}">Get a free quote{icon('arrow', 'ic-arrow')}</a>
         <a class="btn btn-ghost" href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
       </div>
     </div>
@@ -1042,7 +1049,7 @@ def areas_index():
 
 def area_page(a):
     trail = [('Home', '/'), ('Service Areas', '/areas/'), (a['name'], f'/areas/{a["slug"]}/')]
-    svc_tiles = ''.join(f'<a class="link-tile" href="/services/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in SERVICES)
+    svc_tiles = ''.join(f'<a class="link-tile" href="/services/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in MAIN_SERVICES)
     nearby = ''.join(f'<a class="link-tile" href="/areas/{o["slug"]}/">{o["name"]}{icon("arrow")}</a>' for o in AREAS if o is not a)
     faqs = [FAQS[0], FAQS[1], FAQS[2], FAQS[6]]
     main = f'''<section class="page-hero">
@@ -1152,7 +1159,7 @@ def contact():
     trail = [('Home', '/'), ('Free Quote', '/contact/')]
     svc_opts = ''.join(
         f'<label class="opt"><input type="radio" name="service" value="{esc(s["name"])}" data-key="{s["key"]}"{" required" if i == 0 else ""}><span>{icon(s["icon"])}{s["name"]}</span></label>'
-        for i, s in enumerate(SERVICES))
+        for i, s in enumerate(MAIN_SERVICES))
     svc_opts += f'<label class="opt"><input type="radio" name="service" value="Something else" data-key="other"><span>{icon("dots")}Something else</span></label>'
     drops = ''.join(f'''<label class="drop"><input type="file" name="photo{i}" accept="image/*" aria-label="Photo {i}"><span class="drop-ui">{icon('camera')}Add photo</span><span class="drop-name"></span></label>''' for i in (1, 2, 3))
     main = f'''<section class="page-hero" style="padding-bottom:clamp(32px,4vw,48px)">

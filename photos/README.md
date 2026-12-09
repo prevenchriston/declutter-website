@@ -8,14 +8,15 @@ then run `python3 build.py`. Images are resized and converted to WebP automatica
 | service-garage            | Garage Cleanouts card + page                       |
 | service-junk              | Junk & Furniture Removal card + page               |
 | service-hot-tub           | Hot Tub Removal card + page, home photo strip      |
-| cleanout-in-progress      | Move-Out & Property Cleanouts card + page          |
+| house-cleanout            | House & Estate Cleanouts card + page                |
+| house-bagging             | House & Estate Cleanouts page                       |
 | demolition-loader         | Demolition card + page                             |
 | demolition-load           | Home photo strip                                   |
 | crew-member               | Home "Local crew" section, About page, video poster |
 | crew-team                | About page main photo                              |
 | crew-group                | About page, above "Why trust the Declutter Team?"  |
 | crew-vests                | Home "Local crew", photo strip                     |
-| crew-trailer-driveway     | Dumpster Rentals page main photo, home photo strip |
+| crew-trailer-driveway     | Home photo strip                                   |
 | trailer-loaded            | Dumpster Rentals card + page, About page           |
 | trailer-dumping           | Dumpster Rentals page, home "Donation & disposal", photo strip |
 | crew-hauling-wood         | Home photo strip                                   |

@@ -213,6 +213,10 @@
       const r = $(`input[name="service"][data-key="${CSS.escape(pre)}"]`, form);
       if (r) r.checked = true;
     }
+    // Coming from the garage or hot tub page: start the details with that job
+    const job = new URLSearchParams(location.search).get('job');
+    const details = $('#details', form);
+    if (job && details && !details.value) details.value = job.slice(0, 60) + ': ';
 
     // Photo slots: preview + shrink big photos so uploads stay fast
     $$('.drop input[type=file]', form).forEach((input) => {

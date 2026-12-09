@@ -327,10 +327,6 @@ body { padding-bottom: 0; }
 /* ---------- Services (bento) ---------- */
 .svc-grid { display: grid; gap: 16px; }
 @media (min-width: 700px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1080px) {
-  .svc-grid { grid-template-columns: repeat(6, 1fr); }
-  .svc-grid > * { grid-column: span 2; }
-}
 .svc-card {
   position: relative; display: flex; flex-direction: column; overflow: hidden;
   border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
