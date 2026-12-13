@@ -12,6 +12,7 @@ then run `python3 build.py`. Images are resized and converted to WebP automatica
 | house-bagging             | House & Estate Cleanouts page                       |
 | demolition-loader         | Demolition card + page                             |
 | demolition-load           | Home photo strip                                   |
+| lights-warm-white, lights-red-white, lights-full-roof, lights-dusk, lights-close-up | Christmas Lights page + home section (set `SHOW_CHRISTMAS = False` in build.py after the season) |
 | crew-member               | Home "Local crew" section, About page, video poster |
 | crew-team                | About page main photo                              |
 | crew-group                | About page, above "Why trust the Declutter Team?"  |

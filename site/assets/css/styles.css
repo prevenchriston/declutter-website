@@ -344,6 +344,27 @@ body { padding-bottom: 0; }
 .svc-card > a.cover { position: absolute; inset: 0; z-index: 2; border-radius: inherit; }
 .svc-card > a.cover:focus-visible { outline-offset: -3px; }
 
+/* ---------- Christmas lights (seasonal) ---------- */
+.xmas { padding-bottom: clamp(72px, 9vw, 128px); }
+.xmas-card { position: relative; overflow: hidden; border-radius: var(--r-lg); border: 1px solid var(--line); background: #060a1c; }
+.xmas-media img { width: 100%; height: 100%; object-fit: cover; }
+.xmas-copy { display: grid; gap: 18px; justify-items: start; padding: 28px 22px 32px; }
+.xmas-copy p { max-width: 42ch; color: #cfd6e6; }
+.xmas-copy .h2 { font-size: clamp(1.8rem, 3.4vw, 2.9rem); }
+.xmas-logo { width: min(100%, 300px); height: auto; }
+.xmas-copy .hero-actions { margin-top: 6px; }
+@media (min-width: 900px) {
+  .xmas-card { min-height: 540px; display: grid; align-items: center; }
+  .xmas-media { position: absolute; inset: 0; }
+  .xmas-media picture { width: 100%; height: 100%; }
+  .xmas-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(4, 7, 22, .95) 0%, rgba(4, 7, 22, .82) 34%, rgba(4, 7, 22, .12) 68%, transparent); }
+  .xmas-copy { position: relative; max-width: 560px; padding: 56px; }
+}
+.shot-grid { display: grid; gap: 16px; }
+.shot-grid figure { margin: 0; border-radius: var(--r); overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); }
+.shot-grid img, .shot-grid picture { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) { .shot-grid { grid-template-columns: repeat(3, 1fr); } }
+
 /* ---------- What we take ---------- */
 .take { border-block: 1px solid var(--line); padding-block: clamp(44px, 6vw, 72px); }
 .take-grid { display: grid; gap: 28px; }

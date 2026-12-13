@@ -150,6 +150,47 @@ SERVICES = [
              'Tell us about any power, gas or water lines running to the structure, and check whether your city or HOA needs a permit. We are happy to talk it through.'),
         ],
     },
+    {
+        'slug': 'christmas-lights', 'key': 'christmas', 'seasonal': True, 'name': 'Christmas Lights', 'icon': 'bulb',
+        'photo': 'lights-warm-white', 'photo_alt': 'A Wichita-area home with warm white Christmas lights along every roofline at night',
+        'hero': 'lights-peak', 'hero_alt': 'Red and white Christmas lights on the peaks of a Wichita-area home at night', 'logo': True,
+        'photo2': 'lights-close-up', 'photo2_alt': 'Close-up of red and white bulbs along a roof ridge at sunset',
+        'tagline': 'You pick the look. We do the ladders.',
+        'title': 'Christmas Light Installation in Wichita, KS | Declutter',
+        'meta': 'Christmas light installation in Wichita, KS. Clean rooflines in warm white or red and white, hung by our crew. Free quote: (316) 749-8109.',
+        'intro': "Come home to a house that glows, without climbing a single ladder. Our crew hangs clean, even lines along your roof and peaks, so your place looks its best all season.",
+        'included': [
+            'Lights along your rooflines, ridges and peaks',
+            'Warm white, or classic red and white',
+            'Straight, evenly spaced lines',
+            'All the ladder and roof work done by our crew',
+            'A clear price before we start',
+        ],
+        'good_for': ['Homes', 'Two-story rooflines', 'Busy families', 'Skipping the ladder', 'Surprising the kids'],
+        'steps_title': 'Four steps to a brighter house.',
+        'steps': [
+            ('Send a photo', 'One picture of the front of your house.'),
+            ('Get your price', 'Clear and upfront, before work begins.'),
+            ('We hang the lights', 'You stay on the ground.'),
+            ('Enjoy the season', 'Plug in and admire it.'),
+        ],
+        'faqs': [
+            ('How much do Christmas lights cost?',
+             'It depends on the size and shape of your roof and how much of it you want lit. Send us a photo of your house and we will give you a clear price before we start.'),
+            ('What colors can I get?',
+             'Warm white and red and white are our most popular looks. Have something else in mind? Ask us.'),
+            ('Do you take them down too?',
+             'We can. Ask about take-down when you get your quote.'),
+            ('How soon can you come out?',
+             'December fills up fast. Call or text <a href="tel:+13167498109">(316) 749-8109</a> and we will tell you the next open spot.'),
+        ],
+        'gallery': [
+            ('lights-red-white', 'Home with red and white Christmas lights on its peaks and gutters'),
+            ('lights-full-roof', 'Ranch home with warm white lights outlining the whole roof'),
+            ('lights-dusk', 'Brick home with red and white lights along every ridge at dusk'),
+        ],
+        'cta': ('Less ladder.', 'More sparkle.', 'Send us a photo of your house and we will send you a price. Free, with no obligation.'),
+    },
     # Pages with a 'parent' stay online for Google but aren't listed as main services
     {
         'slug': 'garage-cleanouts', 'key': 'garage', 'parent': 'house', 'name': 'Garage Cleanouts', 'icon': 'warehouse',
@@ -184,7 +225,11 @@ SERVICES = [
         'good_for': ["A tub that doesn't work anymore", 'Making room for a new one', 'Patio or backyard redos', 'Getting a home ready to sell'],
     },
 ]
-MAIN_SERVICES = [x for x in SERVICES if not x.get('parent')]
+MAIN_SERVICES = [x for x in SERVICES if not x.get('parent') and not x.get('seasonal')]
+LISTED_SERVICES = [x for x in SERVICES if not x.get('parent')]  # footer, quote form, area pages
+
+# Homepage Christmas lights section. Set to False after the season, then rebuild.
+SHOW_CHRISTMAS = True
 
 AREAS = [
     {'slug': 'wichita', 'name': 'Wichita', 'pos': (300, 250), 'anchor': 'start', 'dx': 18, 'dy': 34,
@@ -265,6 +310,7 @@ ICONS = {
     'menu': '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/>',
     'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     'heart': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    'bulb': '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
     'home': '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     'zap': '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
     'recycle': '<path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>',
@@ -474,7 +520,7 @@ def header(active):
 
 
 def footer():
-    svc = ''.join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in MAIN_SERVICES)
+    svc = ''.join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in LISTED_SERVICES)
     areas = ''.join(f'<li><a href="/areas/{a["slug"]}/">{a["name"]}</a></li>' for a in AREAS)
     return f'''<footer class="site-footer">
   <div class="container">
@@ -511,7 +557,8 @@ def footer():
 </div>'''
 
 
-def cta_band(title_a='Less junk.', title_b='More space.'):
+def cta_band(title_a='Less junk.', title_b='More space.',
+             sub='Get a free, no-obligation estimate. Most cleanouts are finished in a single day.', href='/contact/'):
     return f'''<section class="section cta" aria-labelledby="cta-title">
   <div class="container">
     <h2 class="sr-only" id="cta-title">{title_a} {title_b}</h2>
@@ -519,9 +566,9 @@ def cta_band(title_a='Less junk.', title_b='More space.'):
       <div class="outline">{title_a}<br>{title_b}</div>
       <div class="fill">{title_a}<br><span class="accent">{title_b}</span></div>
     </div>
-    <p class="cta-sub" data-reveal>Get a free, no-obligation estimate. Most cleanouts are finished in a single day.</p>
+    <p class="cta-sub" data-reveal>{sub}</p>
     <div class="cta-actions" data-reveal>
-      <a class="btn btn-primary btn-magnetic" href="/contact/">Get my free quote{icon('arrow', 'ic-arrow')}</a>
+      <a class="btn btn-primary btn-magnetic" href="{href}">Get my free quote{icon('arrow', 'ic-arrow')}</a>
       <a class="btn btn-ghost" href="tel:{SITE['tel']}">{icon('phone')}Call {SITE['phone']}</a>
     </div>
     <p class="cta-note" data-reveal><span>{icon('check')}Free estimates</span><span>{icon('check')}Same-week scheduling</span><span>{icon('check')}Licensed &amp; insured</span></p>
@@ -555,6 +602,27 @@ def svc_cards(level='h3'):
   <a class="cover" href="/services/{s['slug']}/" aria-label="{esc(s['name'])}"></a>
 </article>''')
     return f'<div class="svc-grid">{"".join(cards)}</div>'
+
+
+def christmas_section():
+    if not SHOW_CHRISTMAS:
+        return ''
+    return f'''<section class="xmas" aria-labelledby="xmas-title">
+  <div class="container">
+    <div class="xmas-card" data-reveal>
+      <div class="xmas-media">{img('lights-warm-white', 'A home outlined in warm white Christmas lights by the Declutter crew', '(min-width: 1240px) 1240px, 100vw')}</div>
+      <div class="xmas-copy">
+        <img class="xmas-logo" src="/assets/brand/christmas-logo.webp" alt="Declutter Christmas Lights" width="{XMAS_LOGO['w']}" height="{XMAS_LOGO['h']}" loading="lazy">
+        <h2 class="h2" id="xmas-title">You pick the look. We do the ladders.</h2>
+        <p>We hang Christmas lights too. Clean lines, every peak, and you never leave the ground.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/services/christmas-lights/">See Christmas lights{icon('arrow', 'ic-arrow')}</a>
+          <a class="btn btn-ghost" href="/contact/?service=christmas">Get a price</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>'''
 
 
 def what_we_take():
@@ -920,7 +988,7 @@ def home():
   </div>
 </section>'''
 
-    main = hero + trust + services + what_we_take() + results + process + crew + disposal + reviews + areas + faq + cta_band()
+    main = hero + trust + services + christmas_section() + what_we_take() + results + process + crew + disposal + reviews + areas + faq + cta_band()
     page('', 'Junk Removal & Garage Cleanouts in Wichita, KS | Declutter',
          'Wichita junk removal crew for garages, furniture, hot tubs, demolition, dumpster rentals and whole-property cleanouts. Upfront pricing, same-week service, licensed & insured. Free quote: (316) 749-8109.',
          main, schema=[business_schema(), faq_schema(FAQS)],
@@ -967,11 +1035,25 @@ def service_page(s):
     else:
         proof = ba(s['ba'], ratio='4 / 4.2') if s.get('ba') else (
             f'<div class="media-main" data-reveal>{img(s["photo2"], s["photo2_alt"], "(min-width: 980px) 45vw, 100vw")}</div>')
+    cta = cta_band(*s['cta'], href=f"/contact/?service={s['key']}") if s.get('cta') else cta_band()
+    badge = f'<span class="eyebrow">{icon(s["icon"])} {s["name"]} · Wichita, KS</span>'
+    if s.get('logo'):
+        badge = f'<img class="xmas-logo" src="/assets/brand/christmas-logo.webp" alt="Declutter Christmas Lights" width="{XMAS_LOGO["w"]}" height="{XMAS_LOGO["h"]}">'
+    gallery = ''
+    if s.get('gallery'):
+        shots = ''.join(f'<figure data-reveal>{img(n, alt, "(min-width: 900px) 33vw, 100vw")}</figure>' for n, alt in s['gallery'])
+        gallery = f'''<section class="section section--tight">
+  <div class="container">
+    <div class="section-head"><span class="eyebrow" data-reveal>Our work</span><h2 class="h2" data-split>Real homes we've lit up.</h2></div>
+    <div class="shot-grid">{shots}</div>
+  </div>
+</section>
+'''
     main = f'''<section class="page-hero">
   <div class="container page-hero-grid">
     <div class="page-hero-copy">
       {crumbs(trail)}
-      <span class="eyebrow">{icon(s['icon'])} {s['name']} · Wichita, KS</span>
+      {badge}
       <h1 class="h1" data-split>{s['name']}</h1>
       <p class="lead" data-reveal>{esc(s['tagline'])}</p>
       <div class="hero-actions" data-reveal>
@@ -996,7 +1078,7 @@ def service_page(s):
     </div>
   </div>
 </section>
-<section class="section section--tight">
+{gallery}<section class="section section--tight">
   <div class="container">
     <div class="section-head"><span class="eyebrow" data-reveal>How it works</span><h2 class="h2" data-split>{s.get("steps_title", "Four steps. Usually one visit.")}</h2></div>
     <ol class="mini-steps">
@@ -1018,11 +1100,11 @@ def service_page(s):
     <div class="link-grid" data-reveal>{area_tiles}</div>
   </div>
 </section>
-{cta_band()}'''
+{cta}'''
     svc_schema = {'@context': 'https://schema.org', '@type': 'Service', 'name': s['name'], 'serviceType': s['name'],
                   'description': s['intro'], 'provider': {'@id': SITE['url'] + '/#business'},
                   'areaServed': [f'{a["name"]}, KS' for a in AREAS], 'url': f'{SITE["url"]}/services/{s["slug"]}/'}
-    page(f'services/{s["slug"]}/', f'{s["name"]} in Wichita, KS | Declutter', s['meta'], main,
+    page(f'services/{s["slug"]}/', s.get('title', f'{s["name"]} in Wichita, KS | Declutter'), s['meta'], main,
          active='services', schema=[business_schema(), svc_schema, faq_schema(faqs), crumbs_schema(trail)])
 
 
@@ -1049,7 +1131,7 @@ def areas_index():
 
 def area_page(a):
     trail = [('Home', '/'), ('Service Areas', '/areas/'), (a['name'], f'/areas/{a["slug"]}/')]
-    svc_tiles = ''.join(f'<a class="link-tile" href="/services/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in MAIN_SERVICES)
+    svc_tiles = ''.join(f'<a class="link-tile" href="/services/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in LISTED_SERVICES)
     nearby = ''.join(f'<a class="link-tile" href="/areas/{o["slug"]}/">{o["name"]}{icon("arrow")}</a>' for o in AREAS if o is not a)
     faqs = [FAQS[0], FAQS[1], FAQS[2], FAQS[6]]
     main = f'''<section class="page-hero">
@@ -1072,7 +1154,7 @@ def area_page(a):
 </section>
 <section class="section surface">
   <div class="container">
-    <div class="section-head"><span class="eyebrow" data-reveal>Services in {a['name']}</span><h2 class="h2" data-split>What we clear out in {a['name']}</h2></div>
+    <div class="section-head"><span class="eyebrow" data-reveal>Services in {a['name']}</span><h2 class="h2" data-split>How we can help in {a['name']}</h2></div>
     <div class="link-grid" data-reveal>{svc_tiles}</div>
     <div class="ba-grid" style="margin-top:clamp(48px,6vw,80px)">{''.join(ba(p) for p in ('garage-packed', 'hot-tub-removal'))}</div>
   </div>
@@ -1159,7 +1241,7 @@ def contact():
     trail = [('Home', '/'), ('Free Quote', '/contact/')]
     svc_opts = ''.join(
         f'<label class="opt"><input type="radio" name="service" value="{esc(s["name"])}" data-key="{s["key"]}"{" required" if i == 0 else ""}><span>{icon(s["icon"])}{s["name"]}</span></label>'
-        for i, s in enumerate(MAIN_SERVICES))
+        for i, s in enumerate(LISTED_SERVICES))
     svc_opts += f'<label class="opt"><input type="radio" name="service" value="Something else" data-key="other"><span>{icon("dots")}Something else</span></label>'
     drops = ''.join(f'''<label class="drop"><input type="file" name="photo{i}" accept="image/*" aria-label="Photo {i}"><span class="drop-ui">{icon('camera')}Add photo</span><span class="drop-name"></span></label>''' for i in (1, 2, 3))
     main = f'''<section class="page-hero" style="padding-bottom:clamp(32px,4vw,48px)">
@@ -1176,18 +1258,18 @@ def contact():
       <form id="quote-form" name="quote" method="POST" action="{SITE['form_endpoint']}" enctype="multipart/form-data">
         <p class="hp" aria-hidden="true"><label>Leave blank <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
         <div class="qf-top js-only" style="display:grid">
-          <div class="qf-meta"><span class="qf-count" aria-live="polite">Step 1 of 3</span><span class="qf-title muted">What needs to go?</span></div>
+          <div class="qf-meta"><span class="qf-count" aria-live="polite">Step 1 of 3</span><span class="qf-title muted">What do you need?</span></div>
           <div class="qf-progress"><span></span></div>
         </div>
 
-        <fieldset class="qf-step is-active" data-title="What needs to go?">
+        <fieldset class="qf-step is-active" data-title="What do you need?">
           <legend>What can we help with?</legend>
           <div class="field">
             <div class="opts opts--2" role="radiogroup" aria-label="Service">{svc_opts}</div>
             <p class="field-error">Please choose a service.</p>
           </div>
           <div class="field">
-            <label for="details">What's going? <span class="opt-label">(optional)</span></label>
+            <label for="details">Tell us about the job <span class="opt-label">(optional)</span></label>
             <textarea class="input" id="details" name="details" placeholder="e.g. old couch, two mattresses, and a garage full of boxes"></textarea>
           </div>
           <div class="field">
@@ -1206,7 +1288,7 @@ def contact():
             <p class="field-error">Please add an address or ZIP so we know where to go.</p>
           </div>
           <div class="field">
-            <label for="timing">When would you like it gone?</label>
+            <label for="timing">When do you need us?</label>
             <select class="input" id="timing" name="timing">
               <option>As soon as possible</option><option>This week</option><option>In the next 2 weeks</option><option>I'm flexible</option>
             </select>
@@ -1302,6 +1384,7 @@ def not_found():
 # BRAND ASSETS, STATIC FILES, SEO FILES
 # ============================================================================
 LOGO = {'w': 0, 'h': 0}
+XMAS_LOGO = {'w': 720, 'h': 260}
 
 
 def build_brand():
@@ -1318,6 +1401,11 @@ def build_brand():
     logo = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     logo.save(dest / 'logo.png', optimize=True)
     LOGO.update(w=logo.width, h=logo.height)
+    xm = Image.open(BRAND / 'christmas-logo-source.png').convert('RGBA')
+    xm = xm.crop(xm.getbbox())
+    xm = xm.resize((720, round(xm.height * 720 / xm.width)), Image.LANCZOS)
+    xm.save(dest / 'christmas-logo.webp', quality=88, method=6)
+    XMAS_LOGO.update(w=xm.width, h=xm.height)
 
     # Favicon from the leaf
     px = im.load()
