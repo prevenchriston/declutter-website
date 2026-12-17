@@ -542,6 +542,7 @@ def footer():
         <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
         <li><a href="/contact/">Get a free quote</a></li>
         <li><a href="/about/">Our story</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
       </ul></div>
     </div>
     <div class="footer-bottom">
@@ -1368,6 +1369,28 @@ def thanks():
     page('thanks/', 'Thanks! | Declutter Junk Removal', 'Your quote request was received.', main, noindex=True)
 
 
+def privacy():
+    """Built from PRIVACY-DRAFT.md's wording. Facebook lead forms link here."""
+    parts = [
+        ('What we collect', 'When you ask for a quote on our website or through a Facebook or Instagram form, we collect what you give us: your name, phone number, email, address or ZIP code, details about your project, and any photos you send. If you came from an ad, we also record which ad it was.'),
+        ('How we use it', 'To contact you, prepare your estimate, schedule and complete your job, and keep our business records. We also use it to learn which ads bring in real projects.'),
+        ('Text messages', 'We only send automated texts if you agree to them. Agreeing is not required to get a quote. Message and data rates may apply, and message frequency varies. Reply STOP to opt out or HELP for help. We do not share your phone number or text consent with other companies for their own marketing.'),
+        ('Who can see it', 'Our team, and the companies that run our tools, such as website hosting, our customer database and messaging. If you came from a Facebook or Instagram ad, we may tell Meta that your request became a qualified lead or a booked job, using the ID number Meta gave your form. We do not sell your information.'),
+        ('How long we keep it', 'As long as we need it for your project and our business records.'),
+        ('Your choices', f'Call or text <a href="tel:{SITE["tel"]}">{SITE["phone"]}</a> to see, correct or delete your information, or to stop hearing from us.'),
+        ('Changes', 'If we change this policy, we will post the new version on this page.'),
+    ]
+    body = ''.join(f'<h2 class="h3" style="margin-top:1.6em">{t}</h2><p>{b}</p>' for t, b in parts)
+    main = f'''<section class="page-hero">
+  <div class="container page-hero-copy">
+    <h1 class="h1">Privacy policy</h1>
+    <p class="lead">What {SITE['name']} in Wichita, Kansas does with the information you share with us.</p>
+    <div class="prose">{body}</div>
+  </div>
+</section>'''
+    page('privacy/', 'Privacy Policy | Declutter Junk Removal', 'How Declutter Junk Removal in Wichita, KS collects, uses and protects your information.', main)
+
+
 def not_found():
     main = f'''<section class="page-hero" style="min-height:70vh;display:grid;align-items:center">
   <div class="container page-hero-copy">
@@ -1494,6 +1517,7 @@ def main():
     about()
     contact()
     thanks()
+    privacy()
     not_found()
     seo_files()
     missing = [n for n in ('service-garage', 'service-junk', 'service-hot-tub', 'crew-member', 'crew-vests') if not find_photo(n)]
