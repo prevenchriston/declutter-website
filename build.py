@@ -225,11 +225,15 @@ SERVICES = [
         'good_for': ["A tub that doesn't work anymore", 'Making room for a new one', 'Patio or backyard redos', 'Getting a home ready to sell'],
     },
 ]
+# Christmas lights: homepage section, page, menus, quote form. Set to True next season and
+# rebuild, and take the /services/christmas-lights/ redirect out of vercel.json.
+SHOW_CHRISTMAS = False
+if not SHOW_CHRISTMAS:
+    SERVICES = [x for x in SERVICES if not x.get('seasonal')]
+
 MAIN_SERVICES = [x for x in SERVICES if not x.get('parent') and not x.get('seasonal')]
 LISTED_SERVICES = [x for x in SERVICES if not x.get('parent')]  # footer, quote form, area pages
 
-# Homepage Christmas lights section. Set to False after the season, then rebuild.
-SHOW_CHRISTMAS = True
 
 AREAS = [
     {'slug': 'wichita', 'name': 'Wichita', 'pos': (300, 250), 'anchor': 'start', 'dx': 18, 'dy': 34,

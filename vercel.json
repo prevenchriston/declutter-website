@@ -6,6 +6,7 @@
   "outputDirectory": "site",
   "trailingSlash": true,
   "redirects": [
+    { "source": "/services/christmas-lights/", "destination": "/services/", "permanent": false },
     { "source": "/our-story/", "destination": "/about/", "permanent": true },
     { "source": "/services/basement-attic-cleanouts/", "destination": "/services/house-estate-cleanouts/", "permanent": true },
     { "source": "/services/property-cleanouts/", "destination": "/services/house-estate-cleanouts/", "permanent": true }
