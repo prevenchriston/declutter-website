@@ -279,9 +279,8 @@ ITEMS = ['Furniture', 'Mattresses', 'Appliances', 'Electronics', 'Hot tubs', 'Ex
 
 NAV = [
     ('services', 'Services', '/services/'),
-    ('areas', 'Service Areas', '/areas/'),
-    ('process', 'How It Works', '/#how-it-works'),
-    ('about', 'Our Story', '/about/'),
+    ('areas', 'Service areas', '/areas/'),
+    ('about', 'Our story', '/about/'),
     ('faq', 'FAQ', '/#faq'),
 ]
 
@@ -483,11 +482,11 @@ def ba(slug, eager=False, ratio='4 / 5'):
     <div class="ba-after">{after}</div>
     <div class="ba-before">{before}</div>
     <span class="tag ba-label ba-label--before">Before</span>
-    <span class="tag tag--green ba-label ba-label--after">After</span>
+    <span class="tag ba-label ba-label--after">After</span>
     <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: {esc(title)}">
     <div class="ba-handle" aria-hidden="true"><span>{icon("arrows-h")}</span></div>
   </div>
-  <figcaption><strong>{esc(title)}</strong><span>{esc(sub)}</span></figcaption>
+  <figcaption>{esc(title)}</figcaption>
 </figure>'''
 
 
@@ -500,16 +499,16 @@ def header(active):
         cur = ' aria-current="page"' if key == active else ''
         links.append(f'<a href="{href}"{cur}>{label}</a>')
     mlinks = ''.join(
-        f'<a href="{href}" style="--i:{i}">{label}{icon("arrow")}</a>'
-        for i, (_, label, href) in enumerate(NAV + [('contact', 'Free Quote', '/contact/')]))
+        f'<a href="{href}" style="--i:{i}">{label}</a>'
+        for i, (_, label, href) in enumerate(NAV + [('contact', 'Free quote', '/contact/')]))
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="{SITE['short']} Junk Removal — home"><img src="/assets/brand/logo.png" alt="{SITE['short']} Junk Removal" width="{LOGO['w']}" height="{LOGO['h']}"></a>
+    <a class="brand" href="/" aria-label="{SITE['short']} Junk Removal — home"><img class="logo-light" src="/assets/brand/logo.png" alt="" width="{LOGO['w']}" height="{LOGO['h']}"><img class="logo-dark" src="/assets/brand/logo-dark.png" alt="{SITE['short']} Junk Removal" width="{LOGO['w']}" height="{LOGO['h']}"></a>
     <nav class="nav" aria-label="Main">{''.join(links)}</nav>
     <div class="header-cta">
       <a class="header-phone" href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
-      <a class="btn btn-primary btn-sm header-quote" href="/contact/">Free Quote</a>
+      <a class="btn btn-primary btn-sm header-quote" href="/contact/">Free quote</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">{icon('menu', 'ic-menu')}{icon('x', 'ic-close')}</button>
     </div>
   </div>
@@ -526,7 +525,7 @@ def header(active):
 def footer():
     svc = ''.join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in LISTED_SERVICES)
     areas = ''.join(f'<li><a href="/areas/{a["slug"]}/">{a["name"]}</a></li>' for a in AREAS)
-    return f'''<footer class="site-footer">
+    return f'''<footer class="site-footer on-dark">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -551,7 +550,6 @@ def footer():
     </div>
     <div class="footer-bottom">
       <span>© {date.today().year} {SITE['name']}. All rights reserved.</span>
-      <span>Free estimates · Same-week scheduling · Licensed &amp; insured</span>
     </div>
   </div>
 </footer>
@@ -563,20 +561,15 @@ def footer():
 
 
 def cta_band(title_a='Less junk.', title_b='More space.',
-             sub='Get a free, no-obligation estimate. Most cleanouts are finished in a single day.', href='/contact/'):
-    return f'''<section class="section cta" aria-labelledby="cta-title">
+             sub='Send a few photos and get a free, upfront price.', href='/contact/'):
+    return f'''<section class="cta on-dark" aria-labelledby="cta-title">
   <div class="container">
-    <h2 class="sr-only" id="cta-title">{title_a} {title_b}</h2>
-    <div class="fill-text" aria-hidden="true">
-      <div class="outline">{title_a}<br>{title_b}</div>
-      <div class="fill">{title_a}<br><span class="accent">{title_b}</span></div>
+    <h2 class="h2" id="cta-title">{title_a} {title_b}</h2>
+    <p class="lead">{sub}</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="{href}">Get a free quote</a>
+      <a class="btn btn-ghost" href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
     </div>
-    <p class="cta-sub" data-reveal>{sub}</p>
-    <div class="cta-actions" data-reveal>
-      <a class="btn btn-primary btn-magnetic" href="{href}">Get my free quote{icon('arrow', 'ic-arrow')}</a>
-      <a class="btn btn-ghost" href="tel:{SITE['tel']}">{icon('phone')}Call {SITE['phone']}</a>
-    </div>
-    <p class="cta-note" data-reveal><span>{icon('check')}Free estimates</span><span>{icon('check')}Same-week scheduling</span><span>{icon('check')}Licensed &amp; insured</span></p>
   </div>
 </section>'''
 
@@ -593,20 +586,12 @@ def faq_list(items, dark=False):
 
 
 def svc_cards(level='h3'):
-    cards = []
-    for i, s in enumerate(MAIN_SERVICES):
-        sizes = '(min-width: 700px) 50vw, 100vw'
-        cards.append(f'''<article class="svc-card" data-reveal>
-  <div class="svc-media">{img(s['photo'], s['photo_alt'], sizes)}</div>
-  <div class="svc-body">
-    <span class="svc-num">0{i + 1}</span>
-    <{level} class="h3">{s['name']}</{level}>
-    <p>{esc(s['tagline'])}</p>
-    <span class="link-arrow">Learn more{icon('arrow')}</span>
-  </div>
-  <a class="cover" href="/services/{s['slug']}/" aria-label="{esc(s['name'])}"></a>
-</article>''')
-    return f'<div class="svc-grid">{"".join(cards)}</div>'
+    cards = ''.join(f'''<a class="svc-card" href="/services/{s['slug']}/">
+  <div class="svc-media">{img(s['photo'], s['photo_alt'], '(min-width: 1000px) 25vw, 50vw')}</div>
+  <{level} class="h3">{s['name']}</{level}>
+  <p>{esc(s['tagline'])}</p>
+</a>''' for s in MAIN_SERVICES)
+    return f'<div class="svc-grid">{cards}</div>'
 
 
 def christmas_section():
@@ -621,7 +606,7 @@ def christmas_section():
         <h2 class="h2" id="xmas-title">You pick the look. We do the ladders.</h2>
         <p>We hang Christmas lights too. Clean lines, every peak, and you never leave the ground.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="/services/christmas-lights/">See Christmas lights{icon('arrow', 'ic-arrow')}</a>
+          <a class="btn btn-primary" href="/services/christmas-lights/">See Christmas lights</a>
           <a class="btn btn-ghost" href="/contact/?service=christmas">Get a price</a>
         </div>
       </div>
@@ -659,7 +644,7 @@ def area_map(current=None):
         cur = a['slug'] == current
         cls = 'map-city' + (' is-hub' if hub else '')
         cur_attr = ' aria-current="page"' if cur else ''
-        core_style = ' style="fill:#fff"' if cur and not hub else ''
+        core_style = ' style="fill:#17211A"' if cur and not hub else ''
         r = 11 if hub else 7
         cities.append(
             f'<a class="{cls}" href="/areas/{a["slug"]}/" aria-label="Junk removal in {a["name"]}"'
@@ -743,8 +728,8 @@ def page(path, title, desc, main, active='', schema=(), noindex=False, preload='
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
 {robots}
-<meta name="theme-color" content="#0B0E0C">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE['name']}">
 <meta property="og:title" content="{esc(title)}">
@@ -764,11 +749,10 @@ def page(path, title, desc, main, active='', schema=(), noindex=False, preload='
 {preload}
 <script>document.documentElement.classList.add('js');setTimeout(function(){{if(!window.gsap)document.documentElement.classList.add('no-anim')}},3000)</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/main.js?v={ASSET_V['js']}" defer></script>
 {ld}
 </head>
-<body>
+<body{' class="has-video-hero"' if path == '' else ''}>
 {header(active)}
 <main id="main">
 {main}
@@ -788,155 +772,61 @@ def page(path, title, desc, main, active='', schema=(), noindex=False, preload='
 # PAGES
 # ============================================================================
 def home():
-    poster = img_url('before-after/two-car-garage-before', 800)
-    hero = f'''<section class="hero" aria-labelledby="hero-title">
-  <svg class="leaf-deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".6" aria-hidden="true"><path d="{LEAF_PATH}"/></svg>
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow" data-hero>Junk removal &amp; cleanouts · Wichita, KS</span>
-      <h1 id="hero-title"><span class="line"><span>Less junk.</span></span><span class="line"><span class="accent">More space.</span></span></h1>
-      <p class="lead" data-hero>Declutter clears out the junk, organizes what stays, and leaves your space swept clean — usually in a single visit. Clear, upfront pricing and no hidden fees.</p>
-      <div class="hero-actions" data-hero>
-        <a class="btn btn-primary btn-magnetic" href="/contact/">Get a free quote{icon('arrow', 'ic-arrow')}</a>
-        <a class="btn btn-ghost" href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
-      </div>
-      <ul class="hero-ticks" data-hero>
-        <li>{icon('shield')}Licensed &amp; insured</li>
-        <li>{icon('calendar')}Same-week service</li>
-        <li>{icon('tag')}Upfront pricing</li>
-      </ul>
-    </div>
-    <div class="hero-visual">
-      <div class="video-card">
-        <video data-hero-video data-src="/assets/video/garage-timelapse.mp4" poster="{poster}" muted loop playsinline preload="none" aria-label="Time-lapse of the Declutter crew clearing a packed two-car garage in Wichita"></video>
-        <span class="tag video-tag"><span class="dot"></span>Real job · Wichita</span>
-        <button class="video-toggle" type="button" aria-pressed="false" aria-label="Pause video">{icon('pause', 'ic-pause')}{icon('play', 'ic-play')}</button>
-        <div class="video-hud" aria-hidden="true">
-          <div class="video-hud-row"><span>Before</span><span class="after">After</span></div>
-          <div class="video-progress"><span></span></div>
-        </div>
-      </div>
-      <div class="chip-float chip-float--a"><span class="chip-ic">{icon('clock')}</span><div><strong>Cleared in one visit</strong><span>Two-car garage, start to sweep</span></div></div>
-      <div class="chip-float chip-float--b"><span class="chip-ic">{icon('star')}</span><div><strong>5-star rated</strong><span>on Google</span></div></div>
+    hero = f'''<section class="hero on-dark" aria-labelledby="hero-title">
+  <div class="hero-bg">
+    <picture><source media="(min-width: 760px)" srcset="{img_url('hero-wide-poster', 1200)}"><img src="{img_url('hero-tall-poster', 720)}" alt="" fetchpriority="high"></picture>
+    <video data-hero-video data-wide="/assets/video/hero-wide.mp4" data-tall="/assets/video/hero-tall.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <div class="container hero-copy">
+    <h1 id="hero-title">Less junk.<br><span>More space.</span></h1>
+    <p class="lead">Junk removal, cleanouts and demolition in Wichita. We do the lifting, haul it all away and sweep up before we leave.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/contact/">Get a free quote</a>
+      <a class="btn btn-ghost" href="/services/">View services</a>
     </div>
   </div>
-</section>'''
-
-    trust = f'''<section class="trust" aria-label="Why homeowners choose Declutter">
-  <div class="container trust-grid">
-    <div class="trust-item" data-reveal>{icon('shield')}<div><strong>Licensed &amp; insured</strong><span>Your home is protected</span></div></div>
-    <div class="trust-item" data-reveal>{icon('tag')}<div><strong>Upfront pricing</strong><span>A clear quote before we start</span></div></div>
-    <div class="trust-item" data-reveal>{icon('calendar')}<div><strong>Same-week service</strong><span>Same-day when we can</span></div></div>
-    <div class="trust-item" data-reveal>{icon('recycle')}<div><strong>Donation &amp; disposal</strong><span>Handled the right way</span></div></div>
-  </div>
+  <button class="video-toggle" type="button" aria-label="Pause background video" hidden>{icon('pause', 'ic-pause')}{icon('play', 'ic-play')}</button>
 </section>'''
 
     services = f'''<section class="section" id="services" aria-labelledby="svc-title">
   <div class="container">
-    <div class="section-head section-head--split">
-      <div style="display:grid;gap:18px">
-        <span class="eyebrow" data-reveal>Our services</span>
-        <h2 class="h2" id="svc-title" data-split>What can we help you clear out?</h2>
-      </div>
-      <p class="lead" data-reveal>From a single couch to a whole property, one crew handles the lifting, loading, hauling and clean-up.</p>
-    </div>
+    <div class="section-head"><h2 class="h2" id="svc-title">What we do</h2></div>
     {svc_cards()}
   </div>
 </section>'''
 
-    pairs = ba_pairs()
-    strip_photos = [
-        ('crew-trailer-driveway', 'A smiling Declutter crew member standing beside the green Declutter dump trailer in a driveway'),
-        ('trailer-dumping', 'The Declutter dump trailer tipped up, emptying a load'),
-        ('crew-hauling-wood', 'A Declutter crew member wheeling away an old wooden structure'),
-        ('demolition-load', 'The Declutter dump trailer full of torn-out deck boards'),
-        ('crew-mini-loader', 'A Declutter crew member running a tracked mini loader in a backyard'),
-        ('service-hot-tub', 'Crew member cutting down a hot tub with a reciprocating saw'),
-        ('crew-vests', 'Two Declutter crew members in branded safety vests at the transfer station'),
-        ('service-junk', 'Crew carrying a worn-out couch down a ramp'),
-        ('garage-after-wide', 'A two-car garage nearly empty after a cleanout'),
-        ('crew-member', 'A Declutter crew member on a garage cleanout job'),
-    ]
-    strip = ''.join(
-        f'<figure class="strip-item">{img(n, a, "(min-width: 760px) 30vw, 70vw")}</figure>'
-        for n, a in strip_photos if find_photo(n))
     results = f'''<section class="section surface" id="results" aria-labelledby="results-title">
   <div class="container">
-    <div class="section-head section-head--split">
-      <div style="display:grid;gap:18px">
-        <span class="eyebrow" data-reveal>Real results</span>
-        <h2 class="h2" id="results-title" data-split>Drag to see the difference.</h2>
-      </div>
-      <p class="lead" data-reveal>These are our jobs, not stock photos: before we showed up, and after we left.</p>
+    <div class="section-head">
+      <h2 class="h2" id="results-title">See the difference</h2>
+      <p class="lead">Real jobs around Wichita. Drag any photo to compare.</p>
     </div>
-    <div class="ba-grid">{''.join(ba(p) for p in pairs)}</div>
-  </div>
-  <div data-scroller style="margin-top:clamp(56px,8vw,96px)">
-    <div class="container section-head section-head--split" style="margin-bottom:28px">
-      <h3 class="h3" data-reveal>On the job around Wichita</h3>
-      <div class="strip-controls" data-reveal>
-        <button class="icon-btn" type="button" data-dir="-1" aria-label="Scroll photos left">{icon('arrow-left')}</button>
-        <button class="icon-btn" type="button" data-dir="1" aria-label="Scroll photos right">{icon('arrow')}</button>
-      </div>
-    </div>
-    <div class="strip" data-track tabindex="0" aria-label="Photos from recent jobs">{strip}</div>
+    <div class="ba-grid ba-grid--3">{''.join(ba(p) for p in ba_pairs() if p != 'garage-boxes')}</div>
   </div>
 </section>'''
 
     process_steps = [
-        ('Show us what needs to go', 'Send a few photos by text or through our quote form — or schedule a free estimate.'),
-        ('Get your upfront price', "We'll give you a clear quote before any work begins. No hidden fees, no surprises."),
-        ('We do the heavy lifting', 'Our crew removes, loads and hauls everything away. You just point.'),
-        ('Enjoy your space again', 'We clean up behind ourselves and leave you with a clutter-free space.'),
+        ('Send photos', 'Text them to us or use the quote form.'),
+        ('Get your price', 'A clear quote before any work begins.'),
+        ('We haul it away', 'You point. We lift, load and clean up.'),
     ]
-    steps = ''.join(f'''<li class="step" data-reveal><span class="step-num">{i + 1}</span><h3 class="h3">{t}</h3><p>{d}</p></li>'''
-                    for i, (t, d) in enumerate(process_steps))
-    process = f'''<section class="section paper" id="how-it-works" aria-labelledby="process-title">
-  <div class="container process-grid">
-    <div class="section-head">
-      <span class="eyebrow" data-reveal>Simple process</span>
-      <h2 class="h2" id="process-title" data-split>Getting started is easy.</h2>
-      <p class="lead" data-reveal>Four steps, usually one visit. Most customers go from first text to empty garage within the same week.</p>
-      <div data-reveal style="margin-top:12px"><a class="btn btn-dark" href="/contact/">Start with a few photos{icon('arrow', 'ic-arrow')}</a></div>
-    </div>
-    <ol class="steps"><span class="steps-line" aria-hidden="true"><i></i></span>{steps}</ol>
+    steps = ''.join(f'<li><strong>{t}</strong><p>{d}</p></li>' for t, d in process_steps)
+    process = f'''<section class="section" id="how-it-works" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head"><h2 class="h2" id="process-title">How it works</h2></div>
+    <ol class="mini-steps mini-steps--3">{steps}</ol>
   </div>
 </section>'''
 
-    crew = f'''<section class="section" aria-labelledby="crew-title">
+    crew = f'''<section class="section surface" aria-labelledby="crew-title">
   <div class="container split">
     <figure class="video-figure" data-reveal>
       <div class="video-block"><video src="/assets/video/pavilion-job.mp4" poster="{img_url('pavilion-poster', 800)}" controls playsinline preload="none" aria-label="Preven from Declutter introduces a deck and pavilion removal, from start to finish"></video></div>
-      <figcaption class="muted">Watch a deck and pavilion come down, start to finish.</figcaption>
     </figure>
     <div>
-      <span class="eyebrow" data-reveal>Local crew</span>
-      <h2 class="h2" id="crew-title" data-split style="margin-top:18px">More than junk removal. We're here to help.</h2>
-      <p class="lead" data-reveal style="margin-top:22px">Clearing out a garage, a home or a rental can feel overwhelming. Our goal is to make it easy — from the first message to the final walkthrough.</p>
-      <ul class="feature-list">
-        <li data-reveal><span class="fi">{icon('clock')}</span><div><strong>We show up on time</strong><p>And we communicate clearly the whole way through.</p></div></li>
-        <li data-reveal><span class="fi">{icon('home')}</span><div><strong>We respect your home</strong><p>Your property is treated the way we'd want ours treated.</p></div></li>
-        <li data-reveal><span class="fi">{icon('pin')}</span><div><strong>We're local</strong><p>Building our reputation in Wichita one cleanout at a time.</p></div></li>
-      </ul>
-      <div data-reveal style="margin-top:36px"><a class="link-arrow" href="/about/">Read our story{icon('arrow')}</a></div>
-    </div>
-  </div>
-</section>'''
-
-    disposal = f'''<section class="section surface" aria-labelledby="disposal-title">
-  <div class="container split split--rev">
-    <div class="media-stack" data-reveal>
-      <div class="media-main" data-parallax>{img('trailer-dumping', 'The Declutter dump trailer emptying a load at a local transfer station', '(min-width: 960px) 45vw, 100vw')}</div>
-    </div>
-    <div>
-      <span class="eyebrow" data-reveal>Donation &amp; disposal</span>
-      <h2 class="h2" id="disposal-title" data-split style="margin-top:18px">Out of your home. Off your mind.</h2>
-      <p class="lead" data-reveal style="margin-top:22px">We don't just move your junk out of sight. Items in good shape are donated when possible, and everything else goes to proper disposal facilities — never dumped where it doesn't belong.</p>
-      <ul class="checks" style="margin-top:30px">
-        <li data-reveal><span class="ci">{icon('check')}</span>Usable items donated when possible</li>
-        <li data-reveal><span class="ci">{icon('check')}</span>Hauled to proper Wichita-area facilities</li>
-        <li data-reveal><span class="ci">{icon('check')}</span>Disposal included in your upfront price</li>
-      </ul>
+      <h2 class="h2" id="crew-title">A local crew that shows up</h2>
+      <p class="lead" style="margin-top:20px">We come when we say we will, treat your home like our own, and donate what we can. Watch us take down a deck and pavilion from start to finish.</p>
+      <p style="margin-top:28px"><a class="text-link" href="/about/">Read our story</a></p>
     </div>
   </div>
 </section>'''
@@ -950,54 +840,35 @@ def home():
 </div>'''
     else:
         review_block = ''
-    reviews = f'''<section class="section" aria-labelledby="reviews-title">
-  <div class="container">
-    <div class="rating-panel" data-reveal>
-      <div><div class="rating-score">5.0</div><div class="stars" aria-label="Rated 5 out of 5 stars">{icon('star') * 5}</div></div>
-      <div class="rating-copy">
-        <span class="eyebrow">Reviews</span>
-        <h2 class="h3" id="reviews-title" style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Rated 5 stars on Google by Wichita homeowners.</h2>
-        <p>We earn every review by treating each customer like they're our only one. See what our neighbors are saying.</p>
-      </div>
-      <a class="btn btn-ghost" href="{SITE['google']}" rel="noopener">Read our Google reviews{icon('arrow', 'ic-arrow')}</a>
-    </div>
-    {review_block}
-  </div>
-</section>'''
-
-    area_links = ''.join(f'<a href="/areas/{a["slug"]}/">{a["name"]}{icon("arrow")}</a>' for a in AREAS)
-    areas = f'''<section class="section surface" id="areas" aria-labelledby="areas-title">
-  <div class="container areas-grid">
+    town_links = ''.join(f'<li><a href="/areas/{a["slug"]}/">{a["name"]}</a></li>' for a in AREAS)
+    local = f'''<section class="section" id="areas" aria-labelledby="areas-title">
+  <div class="container split split--rev">
+    <div class="media-main" data-reveal>{img('crew-trailer-driveway', 'A smiling Declutter crew member standing beside the green Declutter dump trailer in a driveway', '(min-width: 960px) 45vw, 100vw')}</div>
     <div>
-      <span class="eyebrow" data-reveal>Service area</span>
-      <h2 class="h2" id="areas-title" data-split style="margin-top:18px">Proudly serving Wichita &amp; nearby towns.</h2>
-      <p class="lead" data-reveal style="margin-top:22px">Based in Wichita and serving the surrounding communities. Don't see your town? Call us — there's a good chance we can still help.</p>
-      <nav class="area-links" aria-label="Service areas" data-reveal>{area_links}</nav>
+      <div class="stars" role="img" aria-label="Rated 5 out of 5 stars">{icon('star') * 5}</div>
+      <h2 class="h2" id="areas-title" style="margin-top:16px">Rated 5.0 on Google by your neighbors</h2>
+      <p style="margin-top:20px"><a class="text-link" href="{SITE['google']}" rel="noopener">Read our Google reviews</a></p>
+      <h3 class="h3" style="margin-top:44px">Where we work</h3>
+      <ul class="towns">{town_links}</ul>
     </div>
-    {area_map()}
   </div>
+  <div class="container">{review_block}</div>
 </section>'''
 
-    faq = f'''<section class="section paper" id="faq" aria-labelledby="faq-title">
+    faq = f'''<section class="section surface" id="faq" aria-labelledby="faq-title">
   <div class="container faq-grid">
     <div class="section-head">
-      <span class="eyebrow" data-reveal>FAQ</span>
-      <h2 class="h2" id="faq-title" data-split>Questions, answered.</h2>
-      <div class="contact-card" data-reveal>
-        <p style="color:var(--ink-muted)">Still wondering about something?</p>
-        <a href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
-        <a href="mailto:{SITE['email']}">{icon('mail')}{SITE['email']}</a>
-      </div>
+      <h2 class="h2" id="faq-title">Common questions</h2>
+      <p class="lead">Need something else? Call or text <a class="text-link" style="white-space:nowrap" href="tel:{SITE['tel']}">{SITE['phone']}</a>.</p>
     </div>
     {faq_list(FAQS)}
   </div>
 </section>'''
 
-    main = hero + trust + services + christmas_section() + what_we_take() + results + process + crew + disposal + reviews + areas + faq + cta_band()
+    main = hero + services + christmas_section() + results + process + crew + local + faq + cta_band()
     page('', 'Junk Removal & Garage Cleanouts in Wichita, KS | Declutter',
          'Wichita junk removal crew for garages, furniture, hot tubs, demolition, dumpster rentals and whole-property cleanouts. Upfront pricing, same-week service, licensed & insured. Free quote: (316) 749-8109.',
-         main, schema=[business_schema(), faq_schema(FAQS)],
-         preload=f'<link rel="preload" as="image" href="{poster}">' if poster else '')
+         main, schema=[business_schema(), faq_schema(FAQS)])
 
 
 def services_index():
@@ -1005,9 +876,8 @@ def services_index():
     main = f'''<section class="page-hero">
   <div class="container page-hero-copy">
     {crumbs(trail)}
-    <span class="eyebrow">Services</span>
-    <h1 class="h1" data-split>Whatever needs to go, we'll haul it.</h1>
-    <p class="lead" data-reveal>House and estate cleanouts, junk removal, dumpster rentals and demolition across Wichita and nearby towns — with clear upfront pricing and a crew that cleans up after itself.</p>
+    <h1 class="h1">Whatever needs to go, we'll haul it.</h1>
+    <p class="lead">House and estate cleanouts, junk removal, dumpster rentals and demolition across Wichita and nearby towns — with clear upfront pricing and a crew that cleans up after itself.</p>
   </div>
 </section>
 <section class="section" style="padding-top:0"><div class="container">{svc_cards('h2')}</div></section>
@@ -1025,15 +895,15 @@ def quote_link(s):
 
 def service_page(s):
     trail = [('Home', '/'), ('Services', '/services/'), (s['name'], f'/services/{s["slug"]}/')]
-    included = ''.join(f'<li data-reveal><span class="ci">{icon("check")}</span>{esc(t)}</li>' for t in s['included'])
+    included = ''.join(f'<li><span class="ci">{icon("check")}</span>{esc(t)}</li>' for t in s['included'])
     chips = ''.join(f'<span class="chip">{esc(t)}</span>' for t in s['good_for'])
-    others = ''.join(f'<a class="link-tile" href="/services/{o["slug"]}/">{o["name"]}{icon("arrow")}</a>' for o in sorted(SERVICES, key=lambda o: o.get('parent') != s['key']) if o is not s and (not o.get('parent') or o['parent'] == s['key']))
-    area_tiles = ''.join(f'<a class="link-tile" href="/areas/{a["slug"]}/">{s["name"].split(" &")[0]} in {a["name"]}{icon("arrow")}</a>' for a in AREAS[:6])
+    others = ''.join(f'<a class="link-tile" href="/services/{o["slug"]}/">{o["name"]}</a>' for o in sorted(SERVICES, key=lambda o: o.get('parent') != s['key']) if o is not s and (not o.get('parent') or o['parent'] == s['key']))
+    area_tiles = ''.join(f'<a class="link-tile" href="/areas/{a["slug"]}/">{s["name"].split(" &")[0]} in {a["name"]}</a>' for a in AREAS[:6])
     faqs = s.get('faqs') or [FAQS[0], FAQS[3], FAQS[1], FAQS[5]]
     steps = s.get('steps') or [
         ('Send photos', 'Text us or use the quote form.'), ('Get your price', 'Clear and upfront, before work begins.'),
         ('We haul it', 'All lifting, loading and hauling.'), ('Enjoy the space', 'We sweep up before we leave.')]
-    step_items = ''.join(f'<li data-reveal><strong>{esc(t)}</strong><p>{esc(d)}</p></li>' for t, d in steps)
+    step_items = ''.join(f'<li><strong>{esc(t)}</strong><p>{esc(d)}</p></li>' for t, d in steps)
     if s.get('video'):
         proof = (f'<div class="video-figure" data-reveal><div class="video-block"><video src="/assets/video/{s["video"]}.mp4" poster="{img_url(s["video_poster"], 800)}" '
                  f'controls playsinline preload="none" aria-label="Video of a {esc(s["name"]).lower()} job from start to finish"></video></div></div>')
@@ -1041,7 +911,7 @@ def service_page(s):
         proof = ba(s['ba'], ratio='4 / 4.2') if s.get('ba') else (
             f'<div class="media-main" data-reveal>{img(s["photo2"], s["photo2_alt"], "(min-width: 980px) 45vw, 100vw")}</div>')
     cta = cta_band(*s['cta'], href=f"/contact/?service={s['key']}") if s.get('cta') else cta_band()
-    badge = f'<span class="eyebrow">{icon(s["icon"])} {s["name"]} · Wichita, KS</span>'
+    badge = ''
     if s.get('logo'):
         badge = f'<img class="xmas-logo" src="/assets/brand/christmas-logo.webp" alt="Declutter Christmas Lights" width="{XMAS_LOGO["w"]}" height="{XMAS_LOGO["h"]}">'
     gallery = ''
@@ -1049,7 +919,7 @@ def service_page(s):
         shots = ''.join(f'<figure data-reveal>{img(n, alt, "(min-width: 900px) 33vw, 100vw")}</figure>' for n, alt in s['gallery'])
         gallery = f'''<section class="section section--tight">
   <div class="container">
-    <div class="section-head"><span class="eyebrow" data-reveal>Our work</span><h2 class="h2" data-split>Real homes we've lit up.</h2></div>
+    <div class="section-head"><h2 class="h2">Real homes we've lit up.</h2></div>
     <div class="shot-grid">{shots}</div>
   </div>
 </section>
@@ -1059,22 +929,21 @@ def service_page(s):
     <div class="page-hero-copy">
       {crumbs(trail)}
       {badge}
-      <h1 class="h1" data-split>{s['name']}</h1>
-      <p class="lead" data-reveal>{esc(s['tagline'])}</p>
+      <h1 class="h1">{s['name']}</h1>
+      <p class="lead">{esc(s['tagline'])}</p>
       <div class="hero-actions" data-reveal>
-        <a class="btn btn-primary btn-magnetic" href="/contact/?service={quote_link(s)}">Get a free quote{icon('arrow', 'ic-arrow')}</a>
+        <a class="btn btn-primary" href="/contact/?service={quote_link(s)}">Get a free quote</a>
         <a class="btn btn-ghost" href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
       </div>
     </div>
-    <div class="page-hero-media" data-reveal data-parallax>{img(s.get('hero', s['photo']), s.get('hero_alt', s['photo_alt']), '(min-width: 980px) 42vw, 100vw', eager=True)}</div>
+    <div class="page-hero-media" data-reveal>{img(s.get('hero', s['photo']), s.get('hero_alt', s['photo_alt']), '(min-width: 980px) 42vw, 100vw', eager=True)}</div>
   </div>
 </section>
 <section class="section surface">
   <div class="container two-col">
     <div>
-      <span class="eyebrow" data-reveal>How we help</span>
-      <h2 class="h2" data-split style="margin-top:18px">What's included</h2>
-      <p class="lead" data-reveal style="margin:22px 0 30px">{esc(s['intro'])}</p>
+      <h2 class="h2">What's included</h2>
+      <p class="lead" style="margin:22px 0 30px">{esc(s['intro'])}</p>
       <ul class="checks">{included}</ul>
     </div>
     <div style="display:grid;gap:20px;align-content:start">
@@ -1085,7 +954,7 @@ def service_page(s):
 </section>
 {gallery}<section class="section section--tight">
   <div class="container">
-    <div class="section-head"><span class="eyebrow" data-reveal>How it works</span><h2 class="h2" data-split>{s.get("steps_title", "Four steps. Usually one visit.")}</h2></div>
+    <div class="section-head"><h2 class="h2">{s.get("steps_title", "Four steps. Usually one visit.")}</h2></div>
     <ol class="mini-steps">
       {step_items}
     </ol>
@@ -1093,15 +962,15 @@ def service_page(s):
 </section>
 <section class="section surface">
   <div class="container faq-grid">
-    <div class="section-head"><span class="eyebrow" data-reveal>FAQ</span><h2 class="h2" data-split>Good to know</h2></div>
+    <div class="section-head"><h2 class="h2">Good to know</h2></div>
     {faq_list(faqs, dark=True)}
   </div>
 </section>
 <section class="section section--tight">
   <div class="container">
-    <h2 class="h3" data-reveal style="margin-bottom:22px">Other services</h2>
+    <h2 class="h3" style="margin-bottom:22px">Other services</h2>
     <div class="link-grid" data-reveal>{others}</div>
-    <h2 class="h3" data-reveal style="margin:48px 0 22px">Serving nearby</h2>
+    <h2 class="h3" style="margin:48px 0 22px">Serving nearby</h2>
     <div class="link-grid" data-reveal>{area_tiles}</div>
   </div>
 </section>
@@ -1115,15 +984,14 @@ def service_page(s):
 
 def areas_index():
     trail = [('Home', '/'), ('Service Areas', '/areas/')]
-    area_links = ''.join(f'<a href="/areas/{a["slug"]}/">{a["name"]}{icon("arrow")}</a>' for a in AREAS)
+    area_links = ''.join(f'<a href="/areas/{a["slug"]}/">{a["name"]}</a>' for a in AREAS)
     main = f'''<section class="page-hero">
   <div class="container areas-grid">
     <div class="page-hero-copy">
       {crumbs(trail)}
-      <span class="eyebrow">Service areas</span>
-      <h1 class="h1" data-split>Wichita &amp; nearby towns.</h1>
-      <p class="lead" data-reveal>Based in Wichita and serving the surrounding communities. Pick your town, or just call — if you're near Wichita, there's a good chance we can help.</p>
-      <nav class="area-links" aria-label="Service areas" data-reveal style="width:100%">{area_links}</nav>
+      <h1 class="h1">Wichita &amp; nearby towns.</h1>
+      <p class="lead">Based in Wichita and serving the surrounding communities. Pick your town, or just call — if you're near Wichita, there's a good chance we can help.</p>
+      <nav class="area-links" aria-label="Service areas" style="width:100%">{area_links}</nav>
     </div>
     {area_map()}
   </div>
@@ -1136,21 +1004,20 @@ def areas_index():
 
 def area_page(a):
     trail = [('Home', '/'), ('Service Areas', '/areas/'), (a['name'], f'/areas/{a["slug"]}/')]
-    svc_tiles = ''.join(f'<a class="link-tile" href="/services/{s["slug"]}/">{s["name"]}{icon("arrow")}</a>' for s in LISTED_SERVICES)
-    nearby = ''.join(f'<a class="link-tile" href="/areas/{o["slug"]}/">{o["name"]}{icon("arrow")}</a>' for o in AREAS if o is not a)
+    svc_tiles = ''.join(f'<a class="link-tile" href="/services/{s["slug"]}/">{s["name"]}</a>' for s in LISTED_SERVICES)
+    nearby = ''.join(f'<a class="link-tile" href="/areas/{o["slug"]}/">{o["name"]}</a>' for o in AREAS if o is not a)
     faqs = [FAQS[0], FAQS[1], FAQS[2], FAQS[6]]
     main = f'''<section class="page-hero">
   <div class="container areas-grid">
     <div class="page-hero-copy">
       {crumbs(trail)}
-      <span class="eyebrow">{icon('pin')} {a['name']}, Kansas</span>
-      <h1 class="h1" data-split>Junk removal in {a['name']}, KS</h1>
-      <p class="lead" data-reveal>{esc(a['intro'])}</p>
+      <h1 class="h1">Junk removal in {a['name']}, KS</h1>
+      <p class="lead">{esc(a['intro'])}</p>
       <div class="hero-actions" data-reveal>
-        <a class="btn btn-primary btn-magnetic" href="/contact/">Get a free quote{icon('arrow', 'ic-arrow')}</a>
+        <a class="btn btn-primary" href="/contact/">Get a free quote</a>
         <a class="btn btn-ghost" href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
       </div>
-      <ul class="hero-ticks" data-reveal>
+      <ul class="hero-ticks">
         <li>{icon('shield')}Licensed &amp; insured</li><li>{icon('calendar')}Same-week service</li><li>{icon('tag')}Upfront pricing</li>
       </ul>
     </div>
@@ -1159,19 +1026,19 @@ def area_page(a):
 </section>
 <section class="section surface">
   <div class="container">
-    <div class="section-head"><span class="eyebrow" data-reveal>Services in {a['name']}</span><h2 class="h2" data-split>How we can help in {a['name']}</h2></div>
+    <div class="section-head"><h2 class="h2">How we can help in {a['name']}</h2></div>
     <div class="link-grid" data-reveal>{svc_tiles}</div>
     <div class="ba-grid" style="margin-top:clamp(48px,6vw,80px)">{''.join(ba(p) for p in ('garage-packed', 'hot-tub-removal'))}</div>
   </div>
 </section>
 <section class="section">
   <div class="container faq-grid">
-    <div class="section-head"><span class="eyebrow" data-reveal>FAQ</span><h2 class="h2" data-split>Questions from {a['name']} homeowners</h2></div>
+    <div class="section-head"><h2 class="h2">Questions from {a['name']} homeowners</h2></div>
     {faq_list(faqs, dark=True)}
   </div>
 </section>
 <section class="section section--tight surface">
-  <div class="container"><h2 class="h3" data-reveal style="margin-bottom:22px">Also serving</h2><div class="link-grid" data-reveal>{nearby}</div></div>
+  <div class="container"><h2 class="h3" style="margin-bottom:22px">Also serving</h2><div class="link-grid" data-reveal>{nearby}</div></div>
 </section>
 {cta_band()}'''
     page(f'areas/{a["slug"]}/', f'Junk Removal in {a["name"]}, KS | Declutter',
@@ -1189,7 +1056,7 @@ def about():
         ('pin', 'We\'re local', 'We\'re building our reputation right here in the Wichita community, one customer and one cleanout at a time.'),
         ('star', 'We earn every review', 'We\'re proud to be rated 5 stars on Google — because we treat every customer like they\'re our only one.'),
     ]
-    rs = ''.join(f'<li data-reveal><span class="fi">{icon(i)}</span><div><strong>{t}</strong><p>{d}</p></div></li>' for i, t, d in reasons)
+    rs = ''.join(f'<li><span class="fi">{icon(i)}</span><div><strong>{t}</strong><p>{d}</p></div></li>' for i, t, d in reasons)
     crew_poster = img_url('crew-member', 800)
     video = ''
     if (PHOTOS / 'video' / 'crew-intro.mp4').exists():
@@ -1198,20 +1065,18 @@ def about():
   <div class="container page-hero-grid">
     <div class="page-hero-copy">
       {crumbs(trail)}
-      <span class="eyebrow">Our story</span>
-      <h1 class="h1" data-split>More than junk removal. We're here to help.</h1>
-      <p class="lead" data-reveal>The Declutter Team started with a simple idea: work hard, treat people right, and leave every space better than we found it.</p>
+      <h1 class="h1">More than junk removal. We're here to help.</h1>
+      <p class="lead">The Declutter Team started with a simple idea: work hard, treat people right, and leave every space better than we found it.</p>
     </div>
-    <div class="page-hero-media" data-reveal data-parallax>{img('crew-team', 'The Declutter crew giving a thumbs up in front of a fully loaded box truck after a Wichita cleanout', '(min-width: 980px) 42vw, 100vw', eager=True)}</div>
+    <div class="page-hero-media" data-reveal>{img('crew-team', 'The Declutter crew giving a thumbs up in front of a fully loaded box truck after a Wichita cleanout', '(min-width: 980px) 42vw, 100vw', eager=True)}</div>
   </div>
 </section>
 <section class="section surface">
   <div class="container split">
     <div class="prose">
-      <span class="eyebrow" data-reveal>Who we are</span>
-      <h2 class="h2" data-split style="margin:18px 0 28px">A local team that shows up.</h2>
-      <p data-reveal>We know that clearing out a garage, home, rental property, or unwanted belongings can feel overwhelming. Sometimes it's just clutter that's piled up over the years. Other times, it comes during a move, a life change, or a fresh start. Whatever the reason, our goal is to make the process as easy and stress-free as possible.</p>
-      <p data-reveal>We're a local team that believes in showing up on time, communicating clearly, respecting your property, and putting real effort into every job we take on. We're not here just to haul things away — we want every customer to feel taken care of from the first message to the final walkthrough.</p>
+      <h2 class="h2" style="margin:0 0 28px">A local team that shows up.</h2>
+      <p>We know that clearing out a garage, home, rental property, or unwanted belongings can feel overwhelming. Sometimes it's just clutter that's piled up over the years. Other times, it comes during a move, a life change, or a fresh start. Whatever the reason, our goal is to make the process as easy and stress-free as possible.</p>
+      <p>We're a local team that believes in showing up on time, communicating clearly, respecting your property, and putting real effort into every job we take on. We're not here just to haul things away — we want every customer to feel taken care of from the first message to the final walkthrough.</p>
     </div>
     {video or f'<div class="media-main" data-reveal>{img("crew-member", "A Declutter crew member", "(min-width: 960px) 45vw, 100vw")}</div>'}
   </div>
@@ -1219,20 +1084,19 @@ def about():
 <section class="section">
   <div class="container">
     <div class="media-wide" data-reveal>{img('crew-group', 'Four members of the Declutter crew beside the truck and trailer', '(min-width: 1240px) 1000px, 100vw')}</div>
-    <div class="section-head"><span class="eyebrow" data-reveal>Why Declutter</span><h2 class="h2" data-split>Why trust the Declutter Team?</h2></div>
+    <div class="section-head"><h2 class="h2">Why trust the Declutter Team?</h2></div>
     <ul class="feature-list" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 48px;margin-top:0">{rs}</ul>
   </div>
 </section>
 <section class="section surface">
   <div class="container split split--rev">
     <div class="media-stack" data-reveal>
-      <div class="media-main" data-parallax>{img('trailer-loaded', 'The Declutter dump trailer loaded up at a local transfer station', '(min-width: 960px) 45vw, 100vw')}</div>
+      <div class="media-main">{img('trailer-loaded', 'The Declutter dump trailer loaded up at a local transfer station', '(min-width: 960px) 45vw, 100vw')}</div>
       <div class="media-sub">{img('service-hot-tub', 'Cutting down an old hot tub', '(min-width: 960px) 20vw, 44vw')}</div>
     </div>
     <div>
-      <span class="eyebrow" data-reveal>Donation &amp; disposal</span>
-      <h2 class="h2" data-split style="margin-top:18px">We finish the job — all the way.</h2>
-      <p class="lead" data-reveal style="margin-top:22px">Usable items get donated when possible. Everything else goes to proper disposal facilities. And before we leave your place, we sweep up.</p>
+      <h2 class="h2">We finish the job — all the way.</h2>
+      <p class="lead" style="margin-top:22px">Usable items get donated when possible. Everything else goes to proper disposal facilities. And before we leave your place, we sweep up.</p>
     </div>
   </div>
 </section>
@@ -1252,9 +1116,8 @@ def contact():
     main = f'''<section class="page-hero" style="padding-bottom:clamp(32px,4vw,48px)">
   <div class="container page-hero-copy">
     {crumbs(trail)}
-    <span class="eyebrow">Free quote</span>
-    <h1 class="h1" data-split>Let's clear it out.</h1>
-    <p class="lead" data-reveal>Tell us what needs to go and add a few photos. We'll get back to you with a clear, upfront price — free, with no obligation.</p>
+    <h1 class="h1">Let's clear it out.</h1>
+    <p class="lead">Tell us what needs to go and add a few photos. We'll get back to you with a clear, upfront price — free, with no obligation.</p>
   </div>
 </section>
 <section class="section" style="padding-top:0">
@@ -1282,7 +1145,7 @@ def contact():
             <div class="drops">{drops}</div>
             <span class="hint">Photos help us give you an accurate price, fast.</span>
           </div>
-          <div class="qf-nav js-only"><button class="btn btn-primary" type="button" data-next>Next{icon('arrow', 'ic-arrow')}</button></div>
+          <div class="qf-nav js-only"><button class="btn btn-primary" type="button" data-next>Next</button></div>
         </fieldset>
 
         <fieldset class="qf-step" data-title="Where & when">
@@ -1298,7 +1161,7 @@ def contact():
               <option>As soon as possible</option><option>This week</option><option>In the next 2 weeks</option><option>I'm flexible</option>
             </select>
           </div>
-          <div class="qf-nav js-only"><button class="btn btn-ghost" type="button" data-prev>{icon('arrow-left')}Back</button><button class="btn btn-primary" type="button" data-next>Next{icon('arrow', 'ic-arrow')}</button></div>
+          <div class="qf-nav js-only"><button class="btn btn-ghost" type="button" data-prev>{icon('arrow-left')}Back</button><button class="btn btn-primary" type="button" data-next>Next</button></div>
         </fieldset>
 
         <fieldset class="qf-step" data-title="Your details">
@@ -1328,7 +1191,7 @@ def contact():
               <label class="opt"><input type="radio" name="contact_pref" value="Email"><span>{icon('mail')}Email</span></label>
             </div>
           </div>
-          <div class="qf-nav"><button class="btn btn-ghost js-only" type="button" data-prev>{icon('arrow-left')}Back</button><button class="btn btn-primary" type="submit"><span>Send my quote request</span>{icon('arrow', 'ic-arrow')}</button></div>
+          <div class="qf-nav"><button class="btn btn-ghost js-only" type="button" data-prev>{icon('arrow-left')}Back</button><button class="btn btn-primary" type="submit"><span>Send my quote request</span></button></div>
           <div class="qf-fail" role="alert" tabindex="-1" hidden>
             <p><strong>Your request didn't go through.</strong> <span data-fail-text></span></p>
             <div class="qf-fail-actions">
@@ -1364,9 +1227,8 @@ def contact():
 def thanks():
     main = f'''<section class="page-hero" style="min-height:70vh;display:grid;align-items:center">
   <div class="container page-hero-copy">
-    <span class="eyebrow">Request received</span>
-    <h1 class="h1" data-split>Thanks — we've got it.</h1>
-    <p class="lead" data-reveal>We'll review your details and photos and reach out with a clear, upfront price. Need us sooner? Give us a call.</p>
+    <h1 class="h1">Thanks — we've got it.</h1>
+    <p class="lead">We'll review your details and photos and reach out with a clear, upfront price. Need us sooner? Give us a call.</p>
     <div class="hero-actions" data-reveal><a class="btn btn-primary" href="tel:{SITE['tel']}">{icon('phone')}Call {SITE['phone']}</a><a class="btn btn-ghost" href="/">Back to home</a></div>
   </div>
 </section>'''
@@ -1398,10 +1260,9 @@ def privacy():
 def not_found():
     main = f'''<section class="page-hero" style="min-height:70vh;display:grid;align-items:center">
   <div class="container page-hero-copy">
-    <span class="eyebrow">404</span>
     <h1 class="h1">This page got hauled away.</h1>
     <p class="lead">The page you're looking for isn't here. Let's get you back on track.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="/">Go home{icon('arrow', 'ic-arrow')}</a><a class="btn btn-ghost" href="/contact/">Get a free quote</a></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="/">Go home</a><a class="btn btn-ghost" href="/contact/">Get a free quote</a></div>
   </div>
 </section>'''
     page('404.html', 'Page not found | Declutter', 'Page not found.', main, noindex=True)
@@ -1420,6 +1281,7 @@ def build_brand():
     src = BRAND / 'logo-source.png'
     if not HAVE_PIL:
         shutil.copy2(src, dest / 'logo.png')
+        shutil.copy2(src, dest / 'logo-dark.png')
         LOGO.update(w=280, h=100)
         return
     im = Image.open(src).convert('RGBA')
@@ -1428,6 +1290,15 @@ def build_brand():
     logo = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     logo.save(dest / 'logo.png', optimize=True)
     LOGO.update(w=logo.width, h=logo.height)
+    # Same logo for white backgrounds: white letters become dark, the leaf stays green
+    dark = logo.copy()
+    dp = dark.load()
+    for y in range(dark.height):
+        for x in range(dark.width):
+            r, g, b, a = dp[x, y]
+            if not (g > r + 25 and g > b + 25):
+                dp[x, y] = (23, 33, 26, a)
+    dark.save(dest / 'logo-dark.png', optimize=True)
     xm = Image.open(BRAND / 'christmas-logo-source.png').convert('RGBA')
     xm = xm.crop(xm.getbbox())
     xm = xm.resize((720, round(xm.height * 720 / xm.width)), Image.LANCZOS)
@@ -1462,7 +1333,7 @@ def build_brand():
     ico.save(OUT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     (OUT / 'site.webmanifest').write_text(json.dumps({
         'name': SITE['name'], 'short_name': SITE['short'], 'start_url': '/', 'display': 'standalone',
-        'background_color': '#0B0E0C', 'theme_color': '#0B0E0C',
+        'background_color': '#FFFFFF', 'theme_color': '#FFFFFF',
         'icons': [{'src': '/assets/brand/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                   {'src': '/assets/brand/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}))
 

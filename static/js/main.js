@@ -8,8 +8,6 @@
   const $ = (s, c = doc) => c.querySelector(s);
   const $$ = (s, c = doc) => Array.from(c.querySelectorAll(s));
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const saveData = navigator.connection && navigator.connection.saveData;
 
   /* ---------- Header: scrolled state, hide on scroll down ---------- */
   const header = $('.site-header');
@@ -96,41 +94,31 @@
     media.addEventListener('pointercancel', end);
   });
 
-  /* ---------- Hero time-lapse video ---------- */
+  /* ---------- Background video (photo only for reduced motion or data saver) ---------- */
   const heroVideo = $('[data-hero-video]');
-  if (heroVideo) {
-    const card = heroVideo.closest('.video-card');
-    const toggle = $('.video-toggle', card);
-    const prog = $('.video-progress', card);
-    const src = heroVideo.dataset.src;
-    const canPlay = src && !reduceMotion && !saveData;
-
+  if (heroVideo && !reduceMotion && !(navigator.connection && navigator.connection.saveData)) {
+    const toggle = $('.video-toggle');
+    let userPaused = false;
+    heroVideo.muted = true;
+    heroVideo.addEventListener('playing', () => { heroVideo.classList.add('is-playing'); toggle.hidden = false; });
+    const play = () => heroVideo.play().catch(() => {});
     const load = () => {
-      heroVideo.src = src;
-      heroVideo.load();
-      heroVideo.play().catch(() => {});
+      heroVideo.src = matchMedia('(min-width: 760px)').matches ? heroVideo.dataset.wide : heroVideo.dataset.tall;
+      play();
     };
-    if (canPlay) {
-      if (doc.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
-    }
-    // Pause when off-screen to save battery
+    if (doc.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([en]) => {
-        if (!heroVideo.src || toggle.getAttribute('aria-pressed') === 'true') return;
-        en.isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause();
-      }, { threshold: 0.15 }).observe(card);
+        if (!heroVideo.src || userPaused) return;
+        en.isIntersecting ? play() : heroVideo.pause();
+      }).observe(heroVideo);
     }
-    heroVideo.addEventListener('timeupdate', () => {
-      if (heroVideo.duration) prog.style.setProperty('--p', (heroVideo.currentTime / heroVideo.duration).toFixed(3));
-    });
     toggle.addEventListener('click', () => {
-      if (!heroVideo.src) { load(); toggle.setAttribute('aria-pressed', 'false'); toggle.setAttribute('aria-label', 'Pause video'); return; }
-      const paused = heroVideo.paused;
-      paused ? heroVideo.play() : heroVideo.pause();
-      toggle.setAttribute('aria-pressed', String(!paused));
-      toggle.setAttribute('aria-label', paused ? 'Pause video' : 'Play video');
+      userPaused = !userPaused;
+      userPaused ? heroVideo.pause() : play();
+      toggle.classList.toggle('is-paused', userPaused);
+      toggle.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
     });
-    if (!canPlay) { toggle.setAttribute('aria-pressed', 'true'); toggle.setAttribute('aria-label', 'Play video'); }
   }
 
   /* ---------- FAQ: smooth open/close ---------- */
@@ -346,152 +334,26 @@
      Motion (GSAP). Skipped entirely for reduced motion or if GSAP failed.
      ====================================================================== */
   const gsap = window.gsap;
-  const ST = window.ScrollTrigger;
-  if (reduceMotion || !gsap || !ST || root.classList.contains('no-anim')) {
+  
+  if (reduceMotion || !gsap || root.classList.contains('no-anim')) {
     root.classList.add('no-anim');
-    $$('.step').forEach((s) => s.classList.add('is-on'));
     return;
   }
-  gsap.registerPlugin(ST);
   root.classList.add('anim-ready');
-
-  // Split headings into masked words
-  const split = (el) => {
-    const walk = (node) => {
-      Array.from(node.childNodes).forEach((n) => {
-        if (n.nodeType === 3) {
-          const frag = doc.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(doc.createTextNode(' ')); return; }
-            const w = doc.createElement('span'); w.className = 'split-w';
-            const inner = doc.createElement('span'); inner.textContent = part;
-            w.appendChild(inner); frag.appendChild(w);
-          });
-          n.replaceWith(frag);
-        } else if (n.nodeType === 1 && n.tagName !== 'BR') {
-          walk(n);
-        }
-      });
-    };
-    walk(el);
-    return $$('.split-w > span', el);
-  };
-
-  $$('[data-split]').forEach((el) => {
-    const words = split(el);
-    gsap.set(words, { yPercent: 110 });
-    el.style.visibility = 'visible';
-    gsap.to(words, {
-      yPercent: 0, duration: 1.15, ease: 'expo.out', stagger: 0.045,
-      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-    });
-  });
-
-  // Hero intro
-  const hero = $('.hero');
-  if (hero) {
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 });
-    tl.to('.hero h1 .line > span', { y: 0, yPercent: 0, duration: 1.3, stagger: 0.12 })
-      .fromTo('[data-hero]', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 1, stagger: 0.08 }, 0.35)
-      .fromTo('.hero .video-card',
-        { clipPath: 'inset(10% 10% 10% 10% round 28px)', scale: 1.06 },
-        { clipPath: 'inset(0% 0% 0% 0% round 28px)', scale: 1, duration: 1.6 }, 0.1)
-      .fromTo('.chip-float', { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, stagger: 0.15 }, 0.9);
-  }
 
   // Generic reveals: anything on screen always shows, however fast someone scrolls or jumps
   const revealEls = $$('[data-reveal]');
   if ('IntersectionObserver' in window) {
-    gsap.set(revealEls, { y: 34 });
+    gsap.set(revealEls, { y: 14 });
     const io = new IntersectionObserver((entries) => {
       const els = entries.filter((en) => en.isIntersecting).map((en) => en.target);
       if (!els.length) return;
       els.forEach((el) => io.unobserve(el));
-      gsap.to(els, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09 });
+      gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' });
     }, { rootMargin: '0px 0px -6% 0px' });
     revealEls.forEach((el) => io.observe(el));
   } else {
     gsap.set(revealEls, { opacity: 1 });
   }
 
-  // Slider hint: a single gentle sweep the first time each comes into view
-  $$('.ba').forEach((ba) => {
-    const p = { v: 50 };
-    ST.create({
-      trigger: ba, start: 'top 70%', once: true,
-      onEnter: () => {
-        if (ba.dataset.touched) return;
-        gsap.timeline({ onUpdate: () => { if (!ba.dataset.touched) ba._set(p.v); } })
-          .to(p, { v: 22, duration: 0.9, ease: 'power2.inOut' })
-          .to(p, { v: 76, duration: 1.1, ease: 'power2.inOut' })
-          .to(p, { v: 50, duration: 0.8, ease: 'power2.out' });
-      },
-    });
-  });
-
-  const mm = gsap.matchMedia();
-
-  // Gentle image parallax on larger screens
-  mm.add('(min-width: 900px)', () => {
-    $$('[data-parallax]').forEach((wrap) => {
-      const t = $('img', wrap) || $('video', wrap);
-      if (!t) return;
-      gsap.fromTo(t, { yPercent: -6, scale: 1.14 }, {
-        yPercent: 6, scale: 1.14, ease: 'none',
-        scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', scrub: true },
-      });
-    });
-  });
-
-  // Process line fills as you scroll; step numbers light up
-  const line = $('.steps-line i');
-  if (line) {
-    gsap.fromTo(line, { scaleY: 0 }, {
-      scaleY: 1, ease: 'none',
-      scrollTrigger: { trigger: '.steps', start: 'top 65%', end: 'bottom 65%', scrub: 0.6 },
-    });
-    $$('.step').forEach((s) => ST.create({
-      trigger: s, start: 'top 65%',
-      onEnter: () => s.classList.add('is-on'),
-      onLeaveBack: () => s.classList.remove('is-on'),
-    }));
-  }
-
-  // Map: rings, roads and towns draw in
-  const map = $('.map');
-  if (map) {
-    const tl = gsap.timeline({ scrollTrigger: { trigger: map, start: 'top 80%', once: true } });
-    $$('.road, .river', map).forEach((p) => {
-      const len = p.getTotalLength ? p.getTotalLength() : 800;
-      gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-    });
-    tl.from('.ring, .ring-fill', { scale: 0.6, opacity: 0, transformOrigin: '50% 50%', duration: 1.4, ease: 'expo.out', stagger: 0.1 })
-      .to('.road, .river', { strokeDashoffset: 0, duration: 1.6, ease: 'power2.inOut', stagger: 0.08 }, 0.1)
-      .from('.map-city', { opacity: 0, y: 10, duration: 0.7, ease: 'back.out(2)', stagger: 0.07 }, 0.5);
-  }
-
-  // Big CTA: letters fill in as it scrolls into view
-  $$('.fill-text').forEach((el) => {
-    gsap.fromTo($('.fill', el), { clipPath: 'inset(0 100% 0 0)' }, {
-      clipPath: 'inset(0 0% 0 0)', ease: 'none',
-      scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 50%', scrub: 0.5 },
-    });
-  });
-
-  // Magnetic primary buttons (mouse only)
-  if (finePointer) {
-    $$('.btn-magnetic').forEach((b) => {
-      const xTo = gsap.quickTo(b, 'x', { duration: 0.6, ease: 'power3' });
-      const yTo = gsap.quickTo(b, 'y', { duration: 0.6, ease: 'power3' });
-      b.addEventListener('pointermove', (e) => {
-        const r = b.getBoundingClientRect();
-        xTo((e.clientX - r.left - r.width / 2) * 0.22);
-        yTo((e.clientY - r.top - r.height / 2) * 0.3);
-      });
-      b.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
-    });
-  }
-
-  addEventListener('load', () => ST.refresh());
 })();
