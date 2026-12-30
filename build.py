@@ -587,12 +587,19 @@ def faq_list(items, dark=False):
     return f'<div class="faq-list{cls}" data-reveal>{"".join(out)}</div>'
 
 
+SVC_PANELS = {
+    'house-bagging': ('A Declutter crew member bagging up clothes during a house cleanout', '50% 40%'),
+    'service-junk': ('Two Declutter crew members carrying an old couch down a wooden ramp', '50% 52%'),
+    'trailer-loaded': ('The green Declutter dump trailer loaded with old furniture', '50% 62%'),
+    'demolition-excavator': ('An excavator pulling down the roof of an old wooden building', '50% 45%'),
+}
+
+
 def svc_cards(level='h3'):
     cards = ''.join(f'''<a class="svc-card" href="/services/{s['slug']}/">
-  <div class="svc-media">{img(s['photo'], s['photo_alt'], '(min-width: 1000px) 25vw, 50vw')}</div>
-  <{level} class="h3">{s['name']}</{level}>
-  <p>{esc(s['tagline'])}</p>
-</a>''' for s in MAIN_SERVICES)
+  <div class="svc-media" style="--focus:{focus}">{img(photo, alt, '(min-width: 1000px) 25vw, (min-width: 600px) 50vw, 100vw')}</div>
+  <div class="svc-text"><{level} class="h3">{s['name']}</{level}><p>{esc(s['tagline'])}</p></div>
+</a>''' for s, (photo, (alt, focus)) in zip(MAIN_SERVICES, SVC_PANELS.items()))
     return f'<div class="svc-grid">{cards}</div>'
 
 

@@ -223,13 +223,19 @@ body { padding-bottom: 0; }
 .section-head { display: grid; gap: 14px; max-width: 720px; margin-bottom: clamp(32px, 4vw, 52px); }
 
 /* ---------- Services ---------- */
-.svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 16px; }
-@media (min-width: 1000px) { .svc-grid { grid-template-columns: repeat(4, 1fr); gap: 24px; } }
-.svc-media { aspect-ratio: 1; overflow: hidden; border-radius: var(--r-lg); background: var(--surface-2); margin-bottom: 18px; }
-.svc-media img, .svc-media picture, .svc-media .ph { width: 100%; height: 100%; object-fit: cover; }
-.svc-card p { color: var(--muted); margin-top: 8px; font-size: 1rem; line-height: 1.5; }
-.svc-card:hover .h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-@media (max-width: 559px) { .svc-card p { display: none; } .svc-media { margin-bottom: 12px; } .svc-card .h3 { font-size: 1.12rem; } }
+.svc-grid { display: grid; gap: 12px; }
+@media (min-width: 600px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .svc-grid { grid-template-columns: repeat(4, 1fr); } }
+.svc-card { position: relative; display: block; overflow: hidden; border-radius: var(--r-lg); aspect-ratio: 5 / 4; background: var(--surface-2); }
+@media (min-width: 1000px) { .svc-card { aspect-ratio: 5 / 9; } }
+.svc-media, .svc-media picture { position: absolute; inset: 0; }
+.svc-media img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.svc-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 14, 12, .08) 30%, rgba(11, 14, 12, .72) 66%, rgba(11, 14, 12, .94) 100%); }
+.svc-text { position: absolute; inset: auto 0 0; padding: 24px; }
+.svc-text .h3 { color: #fff; font-size: clamp(1.4rem, 2vw, 1.6rem); line-height: 1.12; }
+.svc-text p { color: rgba(255, 255, 255, .82); margin-top: 8px; font-size: 1rem; line-height: 1.45; }
+@media (min-width: 1000px) { .svc-text p { min-height: 4.35em; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .svc-card:hover .svc-media img { transform: scale(1.04); } }
 
 /* ---------- Christmas lights (seasonal) ---------- */
 .xmas { padding-bottom: clamp(72px, 9vw, 128px); }
