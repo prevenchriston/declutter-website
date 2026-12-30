@@ -780,11 +780,17 @@ def page(path, title, desc, main, active='', schema=(), noindex=False, preload='
 # ============================================================================
 # PAGES
 # ============================================================================
+def video_version(name):
+    """Changes with the file, so returning visitors get a new video right away."""
+    import hashlib
+    return hashlib.md5((PHOTOS / 'video' / f'{name}.mp4').read_bytes()).hexdigest()[:8]
+
+
 def home():
     hero = f'''<section class="hero" aria-labelledby="hero-title">
   <div class="hero-bg">
     <picture><source media="(min-width: 760px)" srcset="{img_url('hero-wide-poster', 1200)}"><img src="{img_url('hero-tall-poster', 720)}" alt="" fetchpriority="high"></picture>
-    <video data-hero-video data-wide="/assets/video/hero-wide.mp4" data-tall="/assets/video/hero-tall.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    <video data-hero-video data-wide="/assets/video/hero-wide.mp4?v={video_version("hero-wide")}" data-tall="/assets/video/hero-tall.mp4?v={video_version("hero-tall")}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   </div>
   <div class="container hero-copy">
     <h1 id="hero-title">Less junk.<br><span>More space.</span></h1>
