@@ -467,6 +467,7 @@ def ba_pairs():
 
 BA_CAPTIONS = {
     'demolition': ('Demolition and haul-away', 'Torn down, hauled off, cleaned up'),
+    'dumpster-area': ('Dumpster area cleanup', 'Overflow cleared and hauled off'),
     'garage-packed': ('Packed garage cleanout', 'Room to park again'),
     'garage-boxes': ('Mattress & box haul-away', 'Floor space back'),
     'two-car-garage': ('Two-car garage cleanout', 'Wichita, KS · one visit'),
@@ -802,7 +803,7 @@ def home():
       <h2 class="h2" id="results-title">See the difference</h2>
       <p class="lead">Real jobs around Wichita. Drag any photo to compare.</p>
     </div>
-    <div class="ba-grid ba-grid--3">{''.join(ba(p) for p in ('demolition', 'garage-packed', 'hot-tub-removal'))}</div>
+    <div class="ba-grid">{''.join(ba(p) for p in ('demolition', 'dumpster-area', 'garage-packed', 'hot-tub-removal'))}</div>
   </div>
 </section>'''
 
@@ -1050,14 +1051,11 @@ def area_page(a):
 def about():
     trail = [('Home', '/'), ('Our Story', '/about/')]
     reasons = [
-        ('heart', 'We serve with passion', 'We genuinely care about the work we do and the people we do it for. Every job matters, whether it\'s one item or an entire property.'),
-        ('home', 'We treat your home with respect', 'Your property is treated like we\'d want our own homes treated — carefully and respectfully.'),
-        ('sparkles', 'We keep it simple', 'Clear communication, straightforward estimates, and no unnecessary headaches.'),
-        ('zap', 'We work hard', 'When we show up, we\'re there to get the job done right and leave you with a space you can finally enjoy again.'),
-        ('pin', 'We\'re local', 'We\'re building our reputation right here in the Wichita community, one customer and one cleanout at a time.'),
-        ('star', 'We earn every review', 'We\'re proud to be rated 5 stars on Google — because we treat every customer like they\'re our only one.'),
+        ('We treat your home with respect', "We're careful with your property, the way we'd want someone to be with ours."),
+        ('We keep it simple', 'Clear communication, straightforward estimates and no headaches.'),
+        ('We finish the job', 'Usable items get donated when possible, the rest is disposed of properly, and we sweep up before we leave.'),
     ]
-    rs = ''.join(f'<li><span class="fi">{icon(i)}</span><div><strong>{t}</strong><p>{d}</p></div></li>' for i, t, d in reasons)
+    rs = ''.join(f'<li style="display:block"><div><strong>{t}</strong><p>{d}</p></div></li>' for t, d in reasons)
     crew_poster = img_url('crew-member', 800)
     video = ''
     if (PHOTOS / 'video' / 'crew-intro.mp4').exists():
@@ -1069,36 +1067,24 @@ def about():
       <h1 class="h1">More than junk removal. We're here to help.</h1>
       <p class="lead">The Declutter Team started with a simple idea: work hard, treat people right, and leave every space better than we found it.</p>
     </div>
-    <div class="page-hero-media" data-reveal>{img('crew-team', 'The Declutter crew giving a thumbs up in front of a fully loaded box truck after a Wichita cleanout', '(min-width: 980px) 42vw, 100vw', eager=True)}</div>
+    <div class="page-hero-media" data-reveal>{img('crew-team-clean', 'The Declutter crew giving a thumbs up in front of a fully loaded box truck after a Wichita cleanout', '(min-width: 980px) 42vw, 100vw', eager=True)}</div>
   </div>
 </section>
 <section class="section surface">
   <div class="container split">
     <div class="prose">
       <h2 class="h2" style="margin:0 0 28px">A local team that shows up.</h2>
-      <p>We know that clearing out a garage, home, rental property, or unwanted belongings can feel overwhelming. Sometimes it's just clutter that's piled up over the years. Other times, it comes during a move, a life change, or a fresh start. Whatever the reason, our goal is to make the process as easy and stress-free as possible.</p>
-      <p>We're a local team that believes in showing up on time, communicating clearly, respecting your property, and putting real effort into every job we take on. We're not here just to haul things away — we want every customer to feel taken care of from the first message to the final walkthrough.</p>
+      <p>Clearing out a garage, a rental or a whole house can feel overwhelming. Whether it's years of clutter, a move or a fresh start, our goal is to make it easy and stress-free.</p>
+      <p>We're a local team that shows up on time, communicates clearly and takes care of you from the first message to the final walkthrough.</p>
     </div>
     {video or f'<div class="media-main" data-reveal>{img("crew-member", "A Declutter crew member", "(min-width: 960px) 45vw, 100vw")}</div>'}
   </div>
 </section>
 <section class="section">
   <div class="container">
-    <div class="media-wide" data-reveal>{img('crew-group', 'Four members of the Declutter crew beside the truck and trailer', '(min-width: 1240px) 1000px, 100vw')}</div>
+    <div class="media-wide" data-reveal>{img('crew-group-clean', 'Four members of the Declutter crew beside the truck and trailer', '(min-width: 1240px) 1000px, 100vw')}</div>
     <div class="section-head"><h2 class="h2">Why trust the Declutter Team?</h2></div>
     <ul class="feature-list" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 48px;margin-top:0">{rs}</ul>
-  </div>
-</section>
-<section class="section surface">
-  <div class="container split split--rev">
-    <div class="media-stack" data-reveal>
-      <div class="media-main">{img('trailer-loaded', 'The Declutter dump trailer loaded up at a local transfer station', '(min-width: 960px) 45vw, 100vw')}</div>
-      <div class="media-sub">{img('service-hot-tub', 'Cutting down an old hot tub', '(min-width: 960px) 20vw, 44vw')}</div>
-    </div>
-    <div>
-      <h2 class="h2">We finish the job — all the way.</h2>
-      <p class="lead" style="margin-top:22px">Usable items get donated when possible. Everything else goes to proper disposal facilities. And before we leave your place, we sweep up.</p>
-    </div>
   </div>
 </section>
 {cta_band()}'''
