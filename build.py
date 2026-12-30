@@ -120,7 +120,7 @@ SERVICES = [
     {
         'slug': 'demolition', 'key': 'demolition', 'name': 'Demolition', 'icon': 'hammer',
         'photo': 'demolition-loader', 'photo_alt': 'A Declutter crew member using a tracked loader to carry torn-out deck wood',
-        'video': 'pavilion-job', 'video_poster': 'pavilion-poster',
+        'ba': 'demolition',
         'tagline': 'Decks, sheds and pavilions torn down, hauled off and cleaned up.',
         'meta': 'Deck, shed and pavilion demolition in Wichita, KS. We tear it down, haul it away and clean up after. Free quote: (316) 749-8109.',
         'intro': "Got a rotting deck, an old shed or a pavilion you're done with? One crew tears it down, loads it up and hauls it away, so you don't have to hire one company to knock it down and another to take it.",
@@ -466,6 +466,7 @@ def ba_pairs():
 
 
 BA_CAPTIONS = {
+    'demolition': ('Demolition and haul-away', 'Torn down, hauled off, cleaned up'),
     'garage-packed': ('Packed garage cleanout', 'Room to park again'),
     'garage-boxes': ('Mattress & box haul-away', 'Floor space back'),
     'two-car-garage': ('Two-car garage cleanout', 'Wichita, KS · one visit'),
@@ -504,7 +505,7 @@ def header(active):
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/" aria-label="{SITE['short']} Junk Removal — home"><img class="logo-light" src="/assets/brand/logo.png" alt="" width="{LOGO['w']}" height="{LOGO['h']}"><img class="logo-dark" src="/assets/brand/logo-dark.png" alt="{SITE['short']} Junk Removal" width="{LOGO['w']}" height="{LOGO['h']}"></a>
+    <a class="brand" href="/" aria-label="{SITE['short']} Junk Removal — home"><img src="/assets/brand/logo.png" alt="{SITE['short']} Junk Removal" width="{LOGO['w']}" height="{LOGO['h']}"></a>
     <nav class="nav" aria-label="Main">{''.join(links)}</nav>
     <div class="header-cta">
       <a class="header-phone" href="tel:{SITE['tel']}">{icon('phone')}{SITE['phone']}</a>
@@ -525,7 +526,7 @@ def header(active):
 def footer():
     svc = ''.join(f'<li><a href="/services/{s["slug"]}/">{s["name"]}</a></li>' for s in LISTED_SERVICES)
     areas = ''.join(f'<li><a href="/areas/{a["slug"]}/">{a["name"]}</a></li>' for a in AREAS)
-    return f'''<footer class="site-footer on-dark">
+    return f'''<footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
@@ -562,7 +563,7 @@ def footer():
 
 def cta_band(title_a='Less junk.', title_b='More space.',
              sub='Send a few photos and get a free, upfront price.', href='/contact/'):
-    return f'''<section class="cta on-dark" aria-labelledby="cta-title">
+    return f'''<section class="cta" aria-labelledby="cta-title">
   <div class="container">
     <h2 class="h2" id="cta-title">{title_a} {title_b}</h2>
     <p class="lead">{sub}</p>
@@ -644,7 +645,7 @@ def area_map(current=None):
         cur = a['slug'] == current
         cls = 'map-city' + (' is-hub' if hub else '')
         cur_attr = ' aria-current="page"' if cur else ''
-        core_style = ' style="fill:#17211A"' if cur and not hub else ''
+        core_style = ' style="fill:#fff"' if cur and not hub else ''
         r = 11 if hub else 7
         cities.append(
             f'<a class="{cls}" href="/areas/{a["slug"]}/" aria-label="Junk removal in {a["name"]}"'
@@ -728,8 +729,8 @@ def page(path, title, desc, main, active='', schema=(), noindex=False, preload='
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
 {robots}
-<meta name="theme-color" content="#FFFFFF">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0B0E0C">
+<meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{SITE['name']}">
 <meta property="og:title" content="{esc(title)}">
@@ -752,7 +753,7 @@ def page(path, title, desc, main, active='', schema=(), noindex=False, preload='
 <script src="/assets/js/main.js?v={ASSET_V['js']}" defer></script>
 {ld}
 </head>
-<body{' class="has-video-hero"' if path == '' else ''}>
+<body>
 {header(active)}
 <main id="main">
 {main}
@@ -772,7 +773,7 @@ def page(path, title, desc, main, active='', schema=(), noindex=False, preload='
 # PAGES
 # ============================================================================
 def home():
-    hero = f'''<section class="hero on-dark" aria-labelledby="hero-title">
+    hero = f'''<section class="hero" aria-labelledby="hero-title">
   <div class="hero-bg">
     <picture><source media="(min-width: 760px)" srcset="{img_url('hero-wide-poster', 1200)}"><img src="{img_url('hero-tall-poster', 720)}" alt="" fetchpriority="high"></picture>
     <video data-hero-video data-wide="/assets/video/hero-wide.mp4" data-tall="/assets/video/hero-tall.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
@@ -801,7 +802,7 @@ def home():
       <h2 class="h2" id="results-title">See the difference</h2>
       <p class="lead">Real jobs around Wichita. Drag any photo to compare.</p>
     </div>
-    <div class="ba-grid ba-grid--3">{''.join(ba(p) for p in ba_pairs() if p != 'garage-boxes')}</div>
+    <div class="ba-grid ba-grid--3">{''.join(ba(p) for p in ('demolition', 'garage-packed', 'hot-tub-removal'))}</div>
   </div>
 </section>'''
 
@@ -1281,7 +1282,6 @@ def build_brand():
     src = BRAND / 'logo-source.png'
     if not HAVE_PIL:
         shutil.copy2(src, dest / 'logo.png')
-        shutil.copy2(src, dest / 'logo-dark.png')
         LOGO.update(w=280, h=100)
         return
     im = Image.open(src).convert('RGBA')
@@ -1290,15 +1290,6 @@ def build_brand():
     logo = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     logo.save(dest / 'logo.png', optimize=True)
     LOGO.update(w=logo.width, h=logo.height)
-    # Same logo for white backgrounds: white letters become dark, the leaf stays green
-    dark = logo.copy()
-    dp = dark.load()
-    for y in range(dark.height):
-        for x in range(dark.width):
-            r, g, b, a = dp[x, y]
-            if not (g > r + 25 and g > b + 25):
-                dp[x, y] = (23, 33, 26, a)
-    dark.save(dest / 'logo-dark.png', optimize=True)
     xm = Image.open(BRAND / 'christmas-logo-source.png').convert('RGBA')
     xm = xm.crop(xm.getbbox())
     xm = xm.resize((720, round(xm.height * 720 / xm.width)), Image.LANCZOS)
@@ -1333,7 +1324,7 @@ def build_brand():
     ico.save(OUT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     (OUT / 'site.webmanifest').write_text(json.dumps({
         'name': SITE['name'], 'short_name': SITE['short'], 'start_url': '/', 'display': 'standalone',
-        'background_color': '#FFFFFF', 'theme_color': '#FFFFFF',
+        'background_color': '#0B0E0C', 'theme_color': '#0B0E0C',
         'icons': [{'src': '/assets/brand/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
                   {'src': '/assets/brand/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}]}))
 
